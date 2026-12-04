@@ -20,6 +20,9 @@ function vao_install() {
 		update_option( 'vao_content_installed', VAO_VERSION );
 	}
 	vao_upgrade();
+	if ( ! get_option( 'vao_content_v7' ) ) {
+		vao_install_produits_v7();
+	}
 }
 // Uniquement à l'activation réelle : l'aperçu en direct (Personnaliser) ne doit rien modifier sur le site.
 add_action( 'after_switch_theme', 'vao_install' );
@@ -566,3 +569,199 @@ function vao_maybe_upgrade_v4() {
 	update_option( 'vao_content_v4', VAO_VERSION );
 }
 add_action( 'admin_init', 'vao_maybe_upgrade_v4', 15 );
+
+/**
+ * Carte 2 de l'accueil (novembre 2026) : « demande d'échantillon » devient « demande d'informations ».
+ * Seules les anciennes valeurs exactes sont remplacées : un texte personnalisé dans l'admin est conservé.
+ * Une seule fois.
+ */
+function vao_maybe_upgrade_v5() {
+	if ( get_option( 'vao_content_v5' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$replacements = array(
+		'vao_cta2_titre'       => array( 'DEMANDE D’ÉCHANTILLON', 'DEMANDE D’INFORMATIONS' ),
+		'vao_cta2_texte'       => array( 'Vous souhaitez découvrir nos produits ? Faites votre demande d’échantillon en remplissant simplement ce formulaire.', 'Vous souhaitez en savoir plus sur nos produits ? Faites votre demande d’informations en remplissant simplement ce formulaire.' ),
+		// Champs « en malagasy » du Personnaliser (inc/admin-mg.php), pré-remplis avec l'ancienne traduction.
+		'vao_cta2_titre_mgtxt' => array( 'FANGATAHANA SANTIONANY', 'FANGATAHANA FANAZAVANA' ),
+		'vao_cta2_texte_mgtxt' => array( 'Te hahafantatra ny vokatray ve ianao ? Angataho ny santionany amin’ny famenoana fotsiny ity taratasy ity.', 'Te hahafantatra bebe kokoa momba ny vokatray ve ianao ? Angataho ny fanazavana ilainao amin’ny famenoana fotsiny ity taratasy ity.' ),
+	);
+	foreach ( $replacements as $mod => $values ) {
+		if ( get_theme_mod( $mod ) === $values[0] ) {
+			set_theme_mod( $mod, $values[1] );
+		}
+	}
+	update_option( 'vao_content_v5', VAO_VERSION );
+}
+add_action( 'admin_init', 'vao_maybe_upgrade_v5', 15 );
+
+/**
+ * Logo principal dans l'en-tête (retour client, décembre 2026). Un Personnaliser déjà enregistré garde
+ * l'URL de l'ancien logo du thème et masquerait le nouveau défaut : on l'oublie, sauf logo choisi dans la médiathèque.
+ * Une seule fois.
+ */
+function vao_maybe_upgrade_v6() {
+	if ( get_option( 'vao_content_v6' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	if ( false !== strpos( (string) get_theme_mod( 'vao_logo_header' ), 'logos/logo-vao-header.' ) ) {
+		remove_theme_mod( 'vao_logo_header' );
+	}
+	update_option( 'vao_content_v6', VAO_VERSION );
+}
+add_action( 'admin_init', 'vao_maybe_upgrade_v6', 15 );
+
+/**
+ * Produits du catalogue complet (catalogue 2026 et visuels fournis par le client, décembre 2026), absents
+ * de l'import d'origine. Par gamme : array( image dans assets/img/produits/, nom, poids, conditionnement, texte alternatif ).
+ * Le nom seul ne distingue pas les couleurs du savon de ménage (UP3 Mavo / UP3 Marron) : le texte alternatif le fait.
+ */
+function vao_produits_v7_liste() {
+	return array(
+		'menage'          => array(
+			array( 'blanc-u20-plus', 'U20+', '115g / unité', '36 morceaux', 'Savon de ménage Blanc U20+' ),
+			array( 'blanc-up20-plus', 'UP20+', '80g / unité', '36 morceaux', 'Savon de ménage Blanc UP20+' ),
+			array( 'blanc-u80-plus', 'U80+', '80g / unité', '12 x 3 morceaux', 'Savon de ménage Blanc U80+' ),
+			array( 'blanc-v6-plus', 'V6+', '80g / unité', '36 morceaux', 'Savon de ménage Blanc V6+' ),
+			array( 'blanc-z30-plus', 'Z30+', '100g / unité', '24 morceaux', 'Savon de ménage Blanc Z30+' ),
+			array( 'blanc-z29-plus', 'Z29+', '75g / unité', '24 morceaux', 'Savon de ménage Blanc Z29+' ),
+			array( 'blanc-up3-plus', 'UP3+', '60g / unité', '30 morceaux', 'Savon de ménage Blanc UP3+' ),
+			array( 'blanc-v30-plus', 'V30+', '140g / unité', '24 morceaux', 'Savon de ménage Blanc V30+' ),
+			array( 'mavo-ur20', 'UR20', '80g / unité', '36 morceaux', 'Savon de ménage Mavo UR20' ),
+			array( 'mavo-z20', 'Z20', '100g / unité', '36 morceaux', 'Savon de ménage Mavo Z20' ),
+			array( 'or-v3', 'V3', '45g / unité', '30 morceaux', 'Savon de ménage Or V3' ),
+			array( 'or-v27', 'V27', '175g / unité', '24 morceaux', 'Savon de ménage Or V27' ),
+			array( 'marron-u20', 'U20', '115g / unité', '36 morceaux', 'Savon de ménage Marron U20' ),
+			array( 'marron-z27', 'Z27', '125g / unité', '36 morceaux', 'Savon de ménage Marron Z27' ),
+			array( 'marron-um20', 'UM20', '65g / unité', '24 morceaux', 'Savon de ménage Marron UM20' ),
+			array( 'marron-up3', 'UP3', '60g / unité', '30 morceaux', 'Savon de ménage Marron UP3' ),
+			array( 'marron-u6', 'U6', '30g / unité', '36 morceaux', 'Savon de ménage Marron U6' ),
+			array( 'marron-z30', 'Z30', '100g / unité', '24 morceaux', 'Savon de ménage Marron Z30' ),
+			array( 'marron-v20', 'V20', '135g / unité', '36 morceaux', 'Savon de ménage Marron V20' ),
+			array( 'marron-v26', 'V26', '150g / unité', '18 morceaux', 'Savon de ménage Marron V26' ),
+			array( 'marron-v27', 'V27', '175g / unité', '36 morceaux', 'Savon de ménage Marron V27' ),
+			array( 'marron-up-barre', 'UP Barre', '160g / unité', '20 morceaux', 'Savon de ménage Marron UP Barre' ),
+			array( 'marron-v30', 'V30', '140g / unité', '24 morceaux', 'Savon de ménage Marron V30' ),
+		),
+		'savonbar'        => array(
+			array( 'citron-barre-500g', 'VAO Citron', '500g / unité', '8 morceaux', 'VAO Citron 500g' ),
+			array( 'citron-barre-250g', 'VAO Citron', '250g / unité', '16 morceaux', 'VAO Citron 250g' ),
+			array( 'lemon-barre-800g', 'VAO Lemon', '800g / unité', '', 'VAO Lemon Barre 800g' ),
+			array( 'line-barre-500g', 'VAO Line', '500g / unité', '', 'VAO Line Barre 500g' ),
+			array( 'line-barre-250g', 'VAO Line', '250g / unité', '', 'VAO Line Barre 250g' ),
+		),
+		'toilette'        => array(
+			array( 'v1-toilette', 'V1', '60g / unité', '24 morceaux', 'Savon de toilette V1' ),
+			array( 'antiseptique-charbon', 'VAO', '70g / unité', '24 morceaux', 'VAO Antiseptique Charbon' ),
+		),
+		'detergent'       => array(
+			array( 'line-poudre-exotique', 'VAO Line', '30g / unité', '48 sachets / 150 sachets', 'VAO Line Exotique' ),
+			array( 'line-poudre-floral', 'VAO Line', '30g / unité', '48 sachets / 150 sachets', 'VAO Line Floral' ),
+			array( 'line-poudre-original', 'VAO Line', '30g / unité', '48 sachets / 150 sachets', 'VAO Line Original' ),
+		),
+		'detergent-barre' => array(
+			array( 'magic-140g-bleu', 'VAO Magic', '140g / unité', '24 morceaux', 'VAO Magic Multi-usages bleu' ),
+			array( 'magic-140g-rose', 'VAO Magic', '140g / unité', '24 morceaux', 'VAO Magic Multi-usages rose' ),
+			array( 'magic-220g-vert', 'VAO Magic', '220g / unité', '16 morceaux', 'VAO Magic Spécial lessive vert' ),
+			array( 'magic-220g-blanc', 'VAO Magic', '220g / unité', '16 morceaux', 'VAO Magic Spécial lessive blanc' ),
+			array( 'magic-220g-bleu', 'VAO Magic', '220g / unité', '16 morceaux', 'VAO Magic Spécial lessive bleu' ),
+		),
+	);
+}
+
+/**
+ * Crée les produits de vao_produits_v7_liste() qui manquent, à la suite des produits de chaque gamme.
+ * Un produit est déjà là s'il a la même image d'origine, ou le même nom, poids, conditionnement et texte
+ * alternatif dans la gamme. Les produits à la corbeille comptent : retirés volontairement, on ne les recrée pas.
+ */
+function vao_install_produits_v7() {
+	$key = function ( $title, $poids, $cond, $alt ) {
+		return mb_strtolower( preg_replace( '/\s+/u', '', $title . '|' . $poids . '|' . $cond . '|' . $alt ) );
+	};
+	foreach ( vao_produits_v7_liste() as $slug => $products ) {
+		$term = get_term_by( 'slug', $slug, 'vao_gamme' );
+		// Gamme supprimée dans l'admin : ses produits ne sont pas recréés.
+		if ( ! $term ) {
+			continue;
+		}
+		$existing = get_posts(
+			array(
+				'post_type'   => 'vao_produit',
+				'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
+				'numberposts' => -1,
+				'lang'        => '',
+				'tax_query'   => array( array( 'taxonomy' => 'vao_gamme', 'terms' => (int) $term->term_id ) ),
+			)
+		);
+		$images    = array();
+		$keys      = array();
+		$max_order = 0;
+		foreach ( $existing as $post ) {
+			$images[] = (string) get_post_meta( $post->ID, '_vao_theme_img', true );
+			$keys[]   = $key( $post->post_title, get_post_meta( $post->ID, '_vao_poids', true ), get_post_meta( $post->ID, '_vao_conditionnement', true ), get_post_meta( $post->ID, '_vao_alt', true ) );
+			$max_order = max( $max_order, (int) $post->menu_order );
+		}
+		foreach ( $products as $p ) {
+			$image = 'produits/' . $p[0] . '.png';
+			if ( in_array( $image, $images, true ) || in_array( $key( $p[1], $p[2], $p[3], $p[4] ), $keys, true ) ) {
+				continue;
+			}
+			$id = vao_insert_item(
+				'vao_produit',
+				$p[1],
+				++$max_order,
+				$image,
+				array(
+					'_vao_poids'           => $p[2],
+					'_vao_conditionnement' => $p[3],
+					'_vao_alt'             => $p[4],
+					'_vao_recommande'      => '',
+					'_vao_couleur'         => 'blue',
+				)
+			);
+			if ( $id && ! is_wp_error( $id ) ) {
+				wp_set_object_terms( $id, (int) $term->term_id, 'vao_gamme' );
+			}
+		}
+	}
+
+	// Import d'origine : deux fiches ne correspondaient pas à leur visuel. Corrigées seulement si encore intactes.
+	$fixes = array(
+		// Visuel 220g en carton de 16 (le 140g a maintenant ses propres fiches).
+		array( 'savon/Web project Savon élement_002.png', 'VAO Magic', '140g / unité', '24 morceaux', 'VAO Magic', '220g / unité', '16 morceaux' ),
+		// Visuel du savon Or O20 (catalogue 2026 : 90g, pack de 24), importé sous le nom Z27.
+		array( 'savon/Web project Savon élement_024.png', 'Z27', '110g / unité', '24 morceaux', 'O20', '90g / unité', '24 morceaux' ),
+	);
+	foreach ( $fixes as $fix ) {
+		$posts = get_posts(
+			array(
+				'post_type'   => 'vao_produit',
+				'post_status' => 'any',
+				'numberposts' => -1,
+				'lang'        => '',
+				'meta_key'    => '_vao_theme_img',
+				'meta_value'  => $fix[0],
+			)
+		);
+		foreach ( $posts as $post ) {
+			if ( $post->post_title !== $fix[1] || get_post_meta( $post->ID, '_vao_poids', true ) !== $fix[2] || get_post_meta( $post->ID, '_vao_conditionnement', true ) !== $fix[3] ) {
+				continue;
+			}
+			wp_update_post( array( 'ID' => $post->ID, 'post_title' => $fix[4] ) );
+			update_post_meta( $post->ID, '_vao_poids', $fix[5] );
+			update_post_meta( $post->ID, '_vao_conditionnement', $fix[6] );
+		}
+	}
+	update_option( 'vao_content_v7', VAO_VERSION );
+}
+
+/**
+ * Catalogue complet sur un site déjà installé (retour client « Tous les produits ne sont pas affichés »). Une seule fois.
+ */
+function vao_maybe_upgrade_v7() {
+	if ( ! get_option( 'vao_content_v2' ) || get_option( 'vao_content_v7' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	vao_install_produits_v7();
+}
+add_action( 'admin_init', 'vao_maybe_upgrade_v7', 15 );

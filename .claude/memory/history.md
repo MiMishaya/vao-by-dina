@@ -237,3 +237,29 @@
 - Titres MAHAJANGA / TOAMASINA identiques en MG (pas de chaîne à traduire)
 - Bouton accueil MG « Hijery bebe kokoa » → « Ny vokatra rehetra » : dictionnaire déjà à jour (0ed88fd) mais Polylang gardait l'ancienne valeur → VAO_MG_REVISION 'client-2026-11-13' (réécriture forcée une fois)
 - Frise MG : titres des étapes du bas (2008, 2021) descendus de 18 (home.css --y/--ty + $vao_tl_low dans front-page.php pour trait et point) pour ne plus toucher la vague ; VAO_VERSION 2.5.3 — à vérifier en local (site arrêté)
+
+## 2026-11-25 — Retours client du 24/11 (RETOURS_SITEWEB_24112026.pdf)
+- Fait : menu déroulant refait (carte blanche, bandeau orange, flèche, fondu) ; en-tête toujours visible, compacté au défilement (header.js, classe is-scrolled) ; logo / menu / titres de section réduits ; catalogue ouvert en ligne (nouvel onglet, plus de download)
+- Police unique Montserrat (variable, fonts.css) — exceptions conservées : chiffres clés Akzidenz (demande client du 12/11) et « ans » manuscrit
+- Palette violet + orange : anciennes variables (pink, blue, navy, sky, green, gold, yellow) remappées dans main.css ; hex des CSS de pages remplacés ; frise en violet, années en orange
+- Pied de page enrichi : bandeau newsletter, 4 colonnes (marque, navigation, gammes, contact) + WhatsApp
+- WhatsApp : vao_whatsapp_link() / vao_whatsapp_icon() (helpers.php), cartes « Contactez l'équipe » (accueil) sobres avec appel + WhatsApp distincts
+- Carte 2 accueil : « Demande d'informations » (+ MG, migration vao_maybe_upgrade_v5 / option vao_content_v5) ; VAO_MG_REVISION client-2026-11-25
+- Témoignages collaborateurs masqués (fiches conservées) ; photos « Notre engagement » en grille ; VAO_VERSION 2.6.0
+- En attente client : logo principal (pt 6), photo labo (pt 7), textes (pt 12), produits complets (pt 14), témoignages Facebook (pt 16) ; pages produit / filtre par catégorie (pt 15) reporté
+- À vérifier en local (site arrêté) : tous les points ci-dessus à 375 / 768 / 1024 / 1440 px, FR + MG
+
+
+## 2026-12-04 — Témoignages collaborateurs réaffichés
+- Section « Témoignages collaborateurs » remise sur Qui sommes-nous (template-qui-sommes-nous.php + bloc CSS dans apropos.css), à la demande de l'utilisateur, annulant le masquage du 25/11
+- Dégradé des cartes passé à la palette violet / violet clair / orange (ancien rose retiré)
+- Propositions de menu (A léger / B par public / C méga-menu) faites en artefact, non appliquées
+- À vérifier en local : section visible FR + MG, carrousel 375 / 768 / 1440 px ; confirmer avec le client que le retrait du 24/11 est bien annulé
+## 2026-12-04 — Suite retours client (logo, labo, pied de page, produits)
+- Logo principal en-tête : `2026 LOGO VAO + SDOI+blanc_001.png` (zip client « Render LOGO PNG ») → img/logos/logo-vao-principal.png, sur badge blanc ; vao_maybe_upgrade_v6 oublie un logo_header enregistré pointant vers l'ancien logo
+- Photo labo : « Technicienne en laboratoire moderne.png » (client) → img/maquette/qsn-labo.jpg
+- Collaborateurs réaffichés (demande client)
+- Pied de page : logo SDOI à gauche, « Restez informés » + formulaire à droite, ligne coordonnées + réseaux (dont WhatsApp), menus retirés
+- Qui sommes-nous : bandeau gage qualité #7b35c19c, textes sous les valeurs en noir ; chiffres clés revenus aux couleurs d'origine (exception à la palette)
+- Produits : 38 produits ajoutés depuis VAO/Elément/Savons + catalogue PDF (vao_maybe_upgrade_v7 / option vao_content_v7, img/produits) ; écarts catalogue / cartons et visuels incertains à faire valider par le client
+- Thème assets/img est gitignoré : penser à envoyer logos/, maquette/qsn-labo.*, produits/ à la main (ou ZIP build.ps1)

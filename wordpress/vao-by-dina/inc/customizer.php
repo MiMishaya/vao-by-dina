@@ -62,7 +62,7 @@ function vao_customizer_base_fields() {
 	return array_merge(
 		array(
 			// Logos et coordonnées.
-			'logo_header'           => array( 'vao_general', "Logo de l'en-tête (PNG transparent)", 'image', vao_img( 'logos/logo-vao-header.png' ) ),
+			'logo_header'           => array( 'vao_general', "Logo de l'en-tête (PNG transparent, couleur : posé sur un badge blanc)", 'image', vao_img( 'logos/logo-vao-principal.png' ) ),
 			'logo_sdoi'             => array( 'vao_general', 'Logo SDOI (accueil)', 'image', vao_img( 'Render element 02/Element-03.png' ) ),
 			'logo_vao'              => array( 'vao_general', 'Logo VAO | SDOI blanc (pied de page, PNG transparent)', 'image', vao_img( 'logos/logo-vao-sdoi-footer.png' ) ),
 			'siege'                 => array( 'vao_general', 'Siège social', 'text', 'Aranta - BP 108 Mahajanga 401 - Madagascar' ),
@@ -92,8 +92,8 @@ function vao_customizer_base_fields() {
 			'cta1_titre'            => array( 'vao_accueil', 'Carte 1 (distributeur) - titre', 'text', 'DEVENIR REVENDEUR' ),
 			'cta1_texte'            => array( 'vao_accueil', 'Carte 1 (distributeur) - texte', 'textarea', 'Vous souhaitez distribuer nos produits ? Remplissez ce formulaire pour nous présenter votre projet et devenir l’un de nos revendeurs.' ),
 			'cta1_image'            => array( 'vao_accueil', 'Carte 1 (distributeur) - image', 'image', vao_img( 'accueil/form-revendeur.jpg' ) ),
-			'cta2_titre'            => array( 'vao_accueil', "Carte 2 (demande d'informations) - titre", 'text', 'DEMANDE D’ÉCHANTILLON' ),
-			'cta2_texte'            => array( 'vao_accueil', "Carte 2 (demande d'informations) - texte", 'textarea', 'Vous souhaitez découvrir nos produits ? Faites votre demande d’échantillon en remplissant simplement ce formulaire.' ),
+			'cta2_titre'            => array( 'vao_accueil', "Carte 2 (demande d'informations) - titre", 'text', 'DEMANDE D’INFORMATIONS' ),
+			'cta2_texte'            => array( 'vao_accueil', "Carte 2 (demande d'informations) - texte", 'textarea', 'Vous souhaitez en savoir plus sur nos produits ? Faites votre demande d’informations en remplissant simplement ce formulaire.' ),
 			'cta2_image'            => array( 'vao_accueil', "Carte 2 (demande d'informations) - image", 'image', vao_img( 'accueil/form-echantillon.jpg' ) ),
 			'cta3_titre'            => array( 'vao_accueil', 'Carte 3 (candidature) - titre', 'text', 'CANDIDATURE SPONTANÉE – SDOI' ),
 			'cta3_texte'            => array( 'vao_accueil', 'Carte 3 (candidature) - texte', 'textarea', 'Vous souhaitez rejoindre nos équipes ? Envoyez-nous votre candidature spontanée et partagez avec nous votre profil et vos motivations.' ),

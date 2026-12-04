@@ -67,7 +67,7 @@ foreach ( vao_items( 'vao_distributeur' ) as $vao_ville ) {
 if ( $vao_column ) {
 	$vao_columns[] = $vao_column;
 }
-$vao_column_colors = array( 'sky', 'green', 'orange' );
+$vao_column_colors = array( 'violet', 'violet-light', 'orange' );
 
 /*
  * Références produits (panneau « + 60 ») : liste du catalogue, distincte des fiches « Produits »
@@ -89,12 +89,12 @@ $vao_chiffres = array(
 );
 
 /*
- * Témoignages : le bas des cartes suit le dégradé violet → rose → orange,
+ * Témoignages : le bas des cartes suit le dégradé violet → violet clair → orange (palette client du 24/11/2026),
  * réparti sur les 4 cartes visibles côte à côte sur ordinateur.
  */
 $vao_collaborateurs = vao_items( 'vao_collaborateur' );
 $vao_mix            = function ( $t ) {
-	$stops = array( array( 0x8a, 0x3c, 0xcf ), array( 0xe0, 0x33, 0x8a ), array( 0xf2, 0x7b, 0x2c ) );
+	$stops = array( array( 0x7b, 0x35, 0xc1 ), array( 0x9a, 0x5b, 0xdc ), array( 0xf3, 0x92, 0x00 ) );
 	$pos   = max( 0, min( 1, $t ) ) * ( count( $stops ) - 1 );
 	$k     = min( (int) floor( $pos ), count( $stops ) - 2 );
 	$f     = $pos - $k;
@@ -249,7 +249,7 @@ $vao_rse_actions = vao_items( 'vao_rse' );
 	<!-- NOS VALEURS -->
 	<section class="qsn-valeurs container" id="valeurs">
 		<h2 class="section-title"><?php vao_e( 'Nos valeurs' ); ?></h2>
-		<img class="qsn-labo" src="<?php echo esc_url( vao_mod( 'labo_image' ) ); ?>" alt="<?php echo esc_attr( vao_t( 'Laboratoire de contrôle qualité' ) ); ?>" width="2482" height="1064" loading="lazy">
+		<img class="qsn-labo" src="<?php echo esc_url( vao_mod( 'labo_image' ) ); ?>" alt="<?php echo esc_attr( vao_t( 'Laboratoire de contrôle qualité' ) ); ?>" width="1536" height="1024" loading="lazy">
 		<div class="qsn-valeurs-grid">
 			<?php
 			$vao_valeurs = array(

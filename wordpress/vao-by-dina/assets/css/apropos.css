@@ -1,7 +1,8 @@
 /* VAO - page Qui sommes-nous (template-qui-sommes-nous.php). Mesures relevées sur la maquette à 1440 px. */
 .qsn {
+  /* Chiffres clés : couleurs d'origine conservées (demande client, exception à la palette resserrée). */
   --qsn-num-gradient: linear-gradient(100deg, #4f55e6 0%, #8a3cd0 45%, #e5338a 80%, #f0642f 100%);
-  --qsn-navy: #2a2d8f;
+  --qsn-ink: #2a2d8f;
   --qsn-font-alt: 'Montserrat', var(--vao-font-title);
   --qsn-gutter: clamp(1rem, 7.5vw, 108px);
   --qsn-fade: linear-gradient(90deg, transparent 0, #000 var(--qsn-fade-w, 100px), #000 calc(100% - var(--qsn-fade-w, 100px)), transparent 100%);
@@ -28,7 +29,7 @@
   position: absolute;
   left: -27px; top: 0; bottom: 0;
   width: 10px;
-  background: linear-gradient(180deg, #a03ec9, #7b35c1);
+  background: linear-gradient(180deg, #9a5bdc, #7b35c1);
 }
 
 /* ============== CHIFFRES CLÉS ============== */
@@ -82,7 +83,7 @@
   font-weight: 800;
   font-size: clamp(1rem, 2.1vw, 30px);
   line-height: 1.15;
-  color: var(--qsn-navy);
+  color: var(--qsn-ink);
 }
 
 .qsn-small {
@@ -99,7 +100,7 @@
   padding: 16px 22px 34px;
   background: none;
   border: 0;
-  color: var(--qsn-navy);
+  color: var(--qsn-ink);
 }
 button.qsn-small-item { cursor: pointer; }
 .qsn-small-figure {
@@ -170,17 +171,17 @@ button.qsn-small-item { cursor: pointer; }
   font-weight: 800;
   font-size: 16px;
   line-height: 28px;
-  color: #5b7fb0;
+  color: #7b35c1;
   text-decoration: none;
 }
-.qsn-refs-all:hover, .qsn-refs-all:focus-visible { color: var(--vao-blue); }
+.qsn-refs-all:hover, .qsn-refs-all:focus-visible { color: #5a2596; }
 
 .qsn-distrib { --qsn-col-gap: clamp(2rem, 3.8vw, 55px); }
 .qsn-ville + .qsn-ville { margin-top: 28px; }
 .qsn-ville-title { font-size: 17px; font-weight: 700; line-height: 28px; }
-.c-sky .qsn-ville-title { color: #5ab0ec; }
-.c-green .qsn-ville-title { color: #7cc85a; }
-.c-orange .qsn-ville-title { color: #f5a54a; }
+.c-violet .qsn-ville-title { color: #7b35c1; }
+.c-violet-light .qsn-ville-title { color: #9a5bdc; }
+.c-orange .qsn-ville-title { color: #f39200; }
 .qsn-distrib li { font-size: 17px; line-height: 28px; color: #6b6b6b; }
 .qsn-distrib li::before { content: "- "; }
 
@@ -199,7 +200,8 @@ button.qsn-small-item { cursor: pointer; }
   content: "";
   position: absolute; inset: 0;
   z-index: -1;
-  background: #7d39b6;
+  /* Violet adouci (#7b35c1 à 61 %) demandé par le client. */
+  background: #7b35c19c;
   -webkit-mask:
     url("../img/bg/dechire-haut.webp") center -1px / 100% auto no-repeat,
     url("../img/bg/dechire-bas.webp") center calc(100% + 1px) / 100% auto no-repeat,
@@ -240,7 +242,7 @@ button.qsn-small-item { cursor: pointer; }
   text-transform: uppercase;
   color: #7b35c1;
 }
-.qsn-gage p { font-size: 15px; line-height: 1.2; }
+.qsn-gage p { font-size: 15px; line-height: 1.45; text-align: center; }
 
 .qsn-certif-title {
   margin: clamp(2.5rem, 5.6vw, 80px) 0 clamp(1.2rem, 2.5vw, 36px);
@@ -275,7 +277,7 @@ button.qsn-small-item { cursor: pointer; }
 }
 
 /* ============== NOS VALEURS ============== */
-.qsn-labo { width: 100%; aspect-ratio: 1192 / 536; object-fit: cover; }
+.qsn-labo { width: 100%; aspect-ratio: 1192 / 536; object-fit: cover; object-position: center 35%; }
 .qsn-valeurs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -291,7 +293,7 @@ button.qsn-small-item { cursor: pointer; }
   min-height: 105px;
   padding: 10px 30px;
   border-radius: 53px;
-  background: #e2a22a;
+  background: #f39200;
   text-align: left;
 }
 .qsn-pill-icon { width: 70px; height: 70px; flex-shrink: 0; color: #fff; stroke-width: 1.7; }
@@ -301,7 +303,7 @@ button.qsn-small-item { cursor: pointer; }
   font-size: clamp(16px, 1.6vw, 23px);
   line-height: 1.2;
   text-transform: uppercase;
-  color: #7b35c1;
+  color: #5a2596;
   transition: color 0.2s ease;
 }
 /* Intitulés malagasy plus longs : coupés sur un trait d'union ou collés aux bords arrondis de la pastille. */
@@ -311,15 +313,13 @@ button.qsn-small-item { cursor: pointer; }
   max-width: 320px;
   margin: 22px auto 0;
   font-size: 15px;
-  line-height: 1.25;
-  color: #333;
-  transition: color 0.2s ease;
+  line-height: 1.45;
+  color: #1a1a1a;
 }
 /* État mis en avant de la maquette (carte du milieu), repris par la carte survolée */
 .qsn-valeurs-grid:not(:hover) .qsn-valeur:nth-child(2) .qsn-pill h3,
 .qsn-valeur:hover .qsn-pill h3 { color: #fff; }
-.qsn-valeurs-grid:not(:hover) .qsn-valeur:nth-child(2) p,
-.qsn-valeur:hover p { color: #7b35c1; }
+/* Textes sous les pastilles : toujours en noir, même couleur pour les trois (retour client). */
 
 /* ============== TÉMOIGNAGES COLLABORATEURS ============== */
 .qsn-collab .section-subtitle { margin: 0 0 24px 30px; font-size: clamp(1.1rem, 1.6vw, 23px); }
@@ -388,7 +388,7 @@ button.qsn-small-item { cursor: pointer; }
 /* ============== NOS ACTIONS RSE ============== */
 .qsn-rse .section-title { margin-bottom: 10px; }
 .qsn-rse .section-subtitle { margin-bottom: 26px; font-size: clamp(1.1rem, 1.6vw, 23px); }
-.qsn-rse-intro { font-size: 17px; line-height: 25px; font-style: italic; color: #34349a; margin-bottom: 40px; }
+.qsn-rse-intro { font-size: 17px; line-height: 25px; font-style: italic; color: #5a2596; margin-bottom: 40px; }
 .qsn-rse-item + .qsn-rse-item { margin-top: 58px; }
 .qsn-rse-item h3 {
   margin-bottom: 8px;
@@ -429,7 +429,7 @@ button.qsn-small-item { cursor: pointer; }
 
 /* ============== DES MARQUES DE CONFIANCE ============== */
 .qsn > .qsn-marques { padding-top: clamp(3rem, 6.5vw, 96px); }
-.qsn-marques-title { color: #a6cf2f; margin-bottom: 18px; }
+.qsn-marques-title { color: #f39200; margin-bottom: 18px; }
 
 /* ============== VISUELS ============== */
 .qsn > .qsn-pubs {
@@ -482,4 +482,20 @@ button.qsn-small-item { cursor: pointer; }
   .qsn > .qsn-pubs { grid-template-columns: 1fr; max-width: 420px; }
   .qsn-pub:nth-child(n) { margin-top: 0; }
   .qsn-refs li, .qsn-refs-all, .qsn-distrib li, .qsn-ville-title { font-size: 15px; line-height: 25px; }
+}
+
+/* Ordinateur : textes réduits d'environ 10-15 % (retour client : tailles jugées trop grandes). */
+@media (min-width: 1024px) {
+  .qsn-intro-text p { font-size: 16.5px; line-height: 24px; }
+  .qsn-big-label { font-size: clamp(1rem, 1.85vw, 26px); }
+  .qsn-small-label { font-size: clamp(1rem, 1.35vw, 19px); }
+  .qsn-refs li, .qsn-refs-all { font-size: 15px; line-height: 26px; }
+  .qsn-ville-title, .qsn-distrib li { font-size: 15.5px; line-height: 26px; }
+  .qsn-gage h3 { font-size: 15.5px; }
+  .qsn-gage p, .qsn-valeur p { font-size: 14px; }
+  .qsn-certif-text p { font-size: 14.5px; line-height: 24px; }
+  .qsn-pill h3 { font-size: clamp(16px, 1.4vw, 20px); }
+  .qsn-rse-intro { font-size: 15.5px; line-height: 24px; }
+  .qsn-rse-item h3 { font-size: clamp(1.1rem, 1.4vw, 20px); }
+  .qsn-rse-text { font-size: 14px; line-height: 24px; }
 }

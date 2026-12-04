@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'VAO_VERSION', '2.5.3' );
+define( 'VAO_VERSION', '2.6.0' );
 
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/i18n.php';
@@ -86,12 +86,12 @@ function vao_assets() {
 add_action( 'wp_enqueue_scripts', 'vao_assets' );
 
 /**
- * Précharge la police du texte courant (Inter, alphabet latin) : évite le changement de police visible au chargement.
+ * Précharge la police du site (Montserrat, alphabet latin) : évite le changement de police visible au chargement.
  */
 function vao_preload_font() {
 	printf(
 		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-		esc_url( get_template_directory_uri() . '/assets/fonts/inter-400-latin.woff2' )
+		esc_url( get_template_directory_uri() . '/assets/fonts/montserrat-400-latin.woff2' )
 	);
 }
 add_action( 'wp_head', 'vao_preload_font', 1 );

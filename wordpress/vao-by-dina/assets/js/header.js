@@ -44,24 +44,21 @@
     });
   }
 
-  // En-tête masqué quand on descend, réaffiché dès qu'on remonte ; bouton « retour en haut ».
+  // En-tête toujours visible (retour client), compacté une fois la page défilée ; bouton « retour en haut ».
   var header = document.querySelector('.site-header');
   var toTop = document.getElementById('to-top');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lastY = window.scrollY;
   var ticking = false;
 
   function onScroll() {
     var y = window.scrollY;
+    // Seuils différents à l'aller et au retour : sans cet écart, le changement de hauteur de l'en-tête
+    // pouvait faire osciller la classe autour de la limite.
     if (header) {
-      var atTop = y <= header.offsetHeight;
-      header.classList.toggle('at-top', atTop);
-      var keep = atTop || header.contains(document.activeElement) || (nav && nav.classList.contains('open'));
-      if (keep || y < lastY - 4) header.classList.remove('is-hidden');
-      else if (y > lastY + 4) header.classList.add('is-hidden');
+      if (y > 80) header.classList.add('is-scrolled');
+      else if (y < 20) header.classList.remove('is-scrolled');
     }
     if (toTop) toTop.classList.toggle('visible', y > 600);
-    lastY = y;
     ticking = false;
   }
   window.addEventListener('scroll', function () {

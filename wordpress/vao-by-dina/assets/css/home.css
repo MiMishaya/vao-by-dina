@@ -9,7 +9,7 @@
   position: absolute;
   top: -8px; bottom: 0;
   width: 10px;
-  background: linear-gradient(180deg, #bb369c 0%, #8e3ab9 100%);
+  background: linear-gradient(180deg, #9a5bdc 0%, #7b35c1 100%);
 }
 .home-sdoi::before { left: 0; }
 .home-sdoi::after { right: 0; }
@@ -32,12 +32,12 @@
 .home-sdoi-logo {
   display: block;
   width: 306px; max-width: 100%;
-  background: #293293;
+  background: #5a2596;
   -webkit-mask: var(--logo) center / contain no-repeat;
   mask: var(--logo) center / contain no-repeat;
 }
 .home-sdoi-logo img { width: 100%; opacity: 0; }
-.home-sdoi-text { padding-top: 40px; color: #293293; }
+.home-sdoi-text { padding-top: 40px; color: #5a2596; }
 .home-sdoi-text h1 {
   font-style: italic; font-weight: 800;
   font-size: 30px; line-height: 1.25;
@@ -68,11 +68,9 @@
 .timeline-wave { fill: none; stroke: url(#vao-timeline-gradient); stroke-width: 33; stroke-linecap: round; }
 .tl-links path { stroke: currentColor; stroke-width: 1.3; }
 .tl-dots circle { fill: currentColor; }
-.tl-c1, .tl-s1 { --c: #2f80d0; color: var(--c); }
-.tl-c2, .tl-s2 { --c: #5b5fd9; color: var(--c); }
-.tl-c3, .tl-s3 { --c: #e0337a; color: var(--c); }
-.tl-c4, .tl-s4 { --c: #3fad3a; color: var(--c); }
-.tl-c5, .tl-s5 { --c: #8a3fc6; color: var(--c); }
+/* Palette réduite au violet et à l'orange (retour client) : toutes les étapes en violet, années en orange. */
+.tl-links, .tl-dots, .tl-step { --c: #7b35c1; color: var(--c); }
+.tl-year { color: #f39200; }
 
 /* --x : point du titre ; --y : milieu du titre ; --ty : haut du texte ; icône : --ix, --iy, --iw. */
 .tl-s1 { --x: 128; --y: 33; --ty: 52; --tw: 112; --ix: 60; --iy: 202; --iw: 52; }
@@ -171,7 +169,7 @@
   content: "";
   position: absolute; inset: 0;
   z-index: -1;
-  background: url("../img/bg/degrade-orange.webp") center / cover no-repeat, #e3a856;
+  background: url("../img/bg/degrade-orange.webp") center / cover no-repeat, #f39200;
   -webkit-mask:
     url("../img/bg/dechire-haut.webp") center -1px / 100% auto no-repeat,
     url("../img/bg/dechire-bas.webp") center calc(100% + 1px) / 100% auto no-repeat,
@@ -212,13 +210,13 @@
 .engagement-card h3 {
   font-size: 20px; font-weight: 600;
   line-height: 1.45;
-  color: #7a35b8;
+  color: #7b35c1;
   text-align: center;
   max-width: 340px;
   margin: 0 auto 22px;
 }
 .engagement-card p {
-  border-left: 8px solid #7a35b8;
+  border-left: 8px solid #7b35c1;
   padding: 0 23px 0 12px;
   font-size: 16px;
   line-height: 25.6px;
@@ -226,32 +224,26 @@
   text-align: justify;
 }
 
-/* Collage : repère de 640 × 830 px. */
-.home-engagement-visual { position: relative; aspect-ratio: 640 / 830; margin-top: -11px; }
+/* Photos en grille régulière (remplace le collage incliné) : la 1re en large, les deux autres côte à côte. */
+.home-engagement-visual { position: relative; }
+.engagement-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .engagement-photo {
-  position: absolute;
-  width: 63.1%;
-  box-shadow: 0 4px 14px rgba(90, 40, 0, 0.18);
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(90, 37, 150, 0.16);
 }
-.engagement-photo-1 { left: 4.5%; top: 3.9%; transform: rotate(-5deg); }
-.engagement-photo-2 { left: 34%; top: 27.5%; transform: rotate(-4.5deg); }
-.engagement-photo-3 { left: 0.6%; top: 56%; transform: rotate(-4.7deg); }
-.home-engagement-visual.is-custom { aspect-ratio: auto; margin-top: 0; }
-.home-engagement-visual.is-custom img { width: 100%; }
-.home-engagement-icons {
-  position: absolute;
-  left: 20.5%; right: 24.5%;
-  top: 90.5%;
-  display: flex; justify-content: space-between;
-}
-.home-engagement-visual.is-custom .home-engagement-icons { position: static; margin: 12px auto 0; width: 55%; }
-/* Écart minimal : sur téléphone les trois pastilles se touchaient. */
-.home-engagement-icons { gap: 12px; }
+.engagement-photo-1 { grid-column: 1 / -1; }
+.engagement-photo img { width: 100%; height: 100%; aspect-ratio: 796 / 528; object-fit: cover; transition: transform 0.35s ease; }
+.engagement-photo:hover img, .engagement-photo:focus-visible img { transform: scale(1.04); }
+.engagement-photo:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.home-engagement-visual.is-custom img { width: 100%; border-radius: 12px; }
+.home-engagement-icons { display: flex; justify-content: center; gap: clamp(16px, 4vw, 48px); margin: 22px auto 0; }
 .home-engagement-icons span {
   display: flex; align-items: center; justify-content: center;
   width: 77px; height: 77px;
   border-radius: 50%;
-  background: #7137a6;
+  background: #5a2596;
   border: 3px solid #fff;
   color: #fff;
 }
@@ -336,9 +328,9 @@
   display: inline-block;
   min-width: 283px;
   padding: 5px 1.5rem;
-  border: 1px solid #8cc9f7;
+  border: 1px solid #9a5bdc;
   border-radius: 999px;
-  background: #3fa3ef;
+  background: #7b35c1;
   color: #fff;
   font-size: 18px;
   line-height: 24px;
@@ -346,7 +338,7 @@
   text-align: center;
   text-decoration: none;
 }
-.btn-sky:hover, .btn-sky:focus-visible { background: var(--vao-blue); }
+.btn-sky:hover, .btn-sky:focus-visible { background: #5a2596; }
 
 /* ============== FORMULAIRES ============== */
 .home-forms { padding: 30px 0 0; }
@@ -364,11 +356,12 @@
 .form-card:hover, .form-card:focus-visible { transform: translateY(-4px); }
 .form-card img { width: 100%; aspect-ratio: 364 / 193; object-fit: cover; }
 .form-card-body { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 16px 27px 9px; text-align: center; }
-.form-card.orange .form-card-body { background: #f39800; }
-.form-card.pink .form-card-body { background: #db3387; }
-.form-card.navy .form-card-body { background: #293293; }
+.form-card.orange .form-card-body { background: #f39200; }
+/* pink / navy : anciennes classes, encore présentes dans un HTML mis en cache avant la v2.6.0. */
+.form-card.violet .form-card-body, .form-card.pink .form-card-body { background: #7b35c1; }
+.form-card.violet-dark .form-card-body, .form-card.navy .form-card-body { background: #5a2596; }
 .form-card-title { font-size: 17px; line-height: 1.2; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
-.form-card-text { font-size: 10px; line-height: 1.35; text-align: justify; text-align-last: left; align-self: stretch; }
+.form-card-text { font-size: 12.5px; line-height: 1.45; text-align: center; align-self: stretch; }
 .form-card-link { margin-top: auto; padding-top: 12px; font-size: 12.5px; font-style: italic; }
 
 /* ============== CONTACTEZ L'ÉQUIPE ============== */
@@ -377,25 +370,52 @@
 .home-team .container { max-width: calc(1034px + 3rem); }
 .home-team .section-title { margin-bottom: 14px; }
 .home-team-intro { margin: 0 0 38px; font-size: 18px; line-height: 26px; font-weight: 700; color: #555; text-align: justify; }
-.home-team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 51px; }
+.home-team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+/* Cartes sobres (retour client : trop de couleurs) : fond blanc, barre d'accent violette, liens en gris foncé. */
 .team-card {
   display: flex; flex-direction: column; align-items: center;
-  padding: 4px 0.8rem 10px;
-  border-radius: 6px;
-  background: #114684;
-  color: #fff;
+  padding: 26px 22px 22px;
+  border: 1px solid #e7dcf4;
+  border-top: 4px solid #7b35c1;
+  border-radius: 12px;
+  background: #fff;
+  color: #333;
   text-align: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 10px rgba(90, 37, 150, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-/* Pas d'icône dans ces cartes : c'est la carte qui grossit au survol (demande client, comme les icônes). */
-.team-card:hover { transform: scale(1.05); box-shadow: 0 10px 24px rgba(17, 70, 132, 0.3); }
-/* Le titre absorbe la hauteur libre : téléphones et e-mails restent alignés d'une carte à l'autre
+.team-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(90, 37, 150, 0.14); }
+.team-card-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 58px; height: 58px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #f3ecfb;
+  color: #7b35c1;
+}
+.team-card-icon svg { width: 28px; height: 28px; }
+/* Le titre absorbe la hauteur libre : les liens restent alignés d'une carte à l'autre
    quand un intitulé passe sur deux lignes (malagasy). */
-.team-card h3 { flex: 1 0 auto; font-size: 24px; line-height: 32px; font-weight: 600; margin-bottom: 14px; }
-.team-card h3.pink { color: #e0338a; }
-.team-card h3.yellow { color: #fbe27a; }
-.team-card h3.orange { color: #f39a1e; }
-.team-card a, .team-card span { color: #fff; text-decoration: none; font-size: 20px; line-height: 24px; overflow-wrap: anywhere; }
+.team-card h3 { flex: 1 0 auto; font-size: 20px; line-height: 1.3; font-weight: 700; color: #5a2596; margin-bottom: 16px; }
+.team-links { list-style: none; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.team-link {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: #3a3a3a;
+  font-size: 16px;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.team-link svg { flex: none; width: 18px; height: 18px; color: #7b35c1; }
+.team-link span { min-width: 0; }
+a.team-link:hover, a.team-link:focus-visible { background: #f3ecfb; color: #5a2596; }
+a.team-link:focus-visible { outline: 2px solid #7b35c1; outline-offset: 1px; }
+/* WhatsApp : action distincte de l'appel, en orange pour la repérer d'un coup d'œil. */
+.team-link--wa svg { color: #f39200; }
+a.team-link--wa:hover, a.team-link--wa:focus-visible { background: #fff4e3; color: #3a3a3a; }
 
 /* ============== ÉCRANS MOYENS ============== */
 @media (max-width: 1200px) {
@@ -408,12 +428,14 @@
 }
 /* Tablette : le texte des cartes formulaires (10 px justifié) devenait illisible avec de grands blancs. */
 @media (min-width: 761px) and (max-width: 1199px) {
-  .form-card-text { font-size: 12px; text-align: left; }
+  .form-card-text { font-size: 12px; text-align: center; }
 }
-/* Trois colonnes étroites : les e-mails en 20 px étaient coupés au milieu. */
+/* Trois colonnes étroites : les e-mails étaient coupés au milieu. */
 @media (min-width: 761px) and (max-width: 960px) {
-  .team-card h3 { font-size: 20px; line-height: 28px; }
-  .team-card a, .team-card span { font-size: 16px; }
+  .home-team-grid { gap: 1.2rem; }
+  .team-card { padding: 22px 12px 18px; }
+  .team-card h3 { font-size: 18px; }
+  .team-link { font-size: 14px; gap: 6px; padding: 6px 4px; }
 }
 /* Le surtitre malagasy, plus long, se coupait sur son trait d'union dans la colonne du logo. */
 .home-sdoi-surtitre:lang(mg) { white-space: nowrap; font-size: clamp(16px, 1.45vw, 20px); }
@@ -434,7 +456,7 @@
     left: calc(1.5rem + 29px); top: 10px; bottom: 10px;
     width: 6px;
     border-radius: 3px;
-    background: linear-gradient(180deg, #5c63e0 0%, #a038b0 25%, #e0367c 50%, #ec7438 70%, #fadd7a 100%);
+    background: linear-gradient(180deg, #5a2596 0%, #7b35c1 30%, #9a5bdc 55%, #f39200 80%, #ffb547 100%);
   }
   .timeline-art { display: none; }
   .tl-step { display: grid; grid-template-columns: 64px 1fr; column-gap: 1rem; align-items: center; }
@@ -537,11 +559,26 @@
   /* Colonne étroite : le justifié creusait de grands blancs (surtout avec les mots malagasy). */
   .home-sdoi-text p, .home-histoire-text, .engagement-card p, .form-card-text, .home-team-intro { text-align: left; }
   .home-engagement-visual.is-custom .home-engagement-icons { width: auto; justify-content: center; gap: 16px; }
-  .team-card h3 { font-size: 21px; margin-bottom: 0.6rem; }
-  .team-card a, .team-card span { font-size: 18px; }
+  .team-card h3 { font-size: 19px; margin-bottom: 0.8rem; }
+  .team-link { font-size: 16px; }
+}
+
+/* Ordinateur : textes réduits d'environ 10-15 % (retour client : tailles jugées trop grandes). */
+@media (min-width: 1024px) {
+  .home-sdoi-surtitre, .home-marques-title { font-size: 19px; }
+  .home-sdoi-text h1 { font-size: 26px; }
+  .home-sdoi-text p { font-size: 14.5px; line-height: 24px; }
+  .home-histoire-text { font-size: 14px; line-height: 24px; }
+  .home-histoire-text h3 { font-size: 17px; }
+  .home-engagement-kicker { font-size: 60px; }
+  .engagement-card h3 { font-size: 17.5px; }
+  .engagement-card p { font-size: 14.5px; line-height: 23.5px; }
+  .btn-sky { font-size: 16px; }
+  .form-card-title { font-size: 15px; }
+  .home-team-intro { font-size: 16px; line-height: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .temoignage-card, .selection-item img, .form-card, .team-card { transition: none; }
+  .temoignage-card, .selection-item img, .engagement-photo img, .form-card, .team-card { transition: none; }
   .team-card:hover { transform: none; }
 }

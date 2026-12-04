@@ -4,8 +4,8 @@
 html, body { height: 100%; }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-  background: linear-gradient(135deg, #6d28d9 0%, #db2777 50%, #f97316 100%);
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #5a2596 0%, #7b35c1 45%, #f39200 100%);
   position: relative;
   min-height: 100vh;
   min-height: 100dvh;

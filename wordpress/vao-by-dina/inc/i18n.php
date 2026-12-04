@@ -190,6 +190,17 @@ function vao_i18n_base() {
 			'Savons et Détergents de l’Océan Indien'      => '',
 			'Politique de confidentialité'                => 'Politika momba ny tsiambaratelo',
 			'Conditions générales'                        => 'Fepetra ankapobeny',
+			// Pied de page enrichi (retour client 24/11/2026).
+			'Restez informés'                             => 'Mahazoa vaovao',
+			'Recevez nos nouveautés et nos offres en avant-première.' => 'Raiso mialoha ny vokatra vaovao sy ny tolotray.',
+			'Savons et détergents fabriqués à Madagascar depuis 2006.' => 'Savony sy famafana vita eto Madagasikara nanomboka tamin’ny 2006.',
+			'Navigation'                                  => 'Fitetezana',
+			'Contact'                                     => 'Fifandraisana',
+			'Fabriqué à Madagascar'                       => 'Vita eto Madagasikara',
+			// Liens d'appel et WhatsApp (accueil « Contactez l'équipe », pied de page).
+			'Écrire sur WhatsApp'                         => 'Manorata amin’ny WhatsApp',
+			'Appeler le %s'                               => 'Hiantso ny %s',
+			'Écrire sur WhatsApp au %s'                   => 'Manorata amin’ny WhatsApp (%s)',
 		),
 		'Gammes'        => array(
 			'Détergent'             => 'Vovo-tsavony',
@@ -276,8 +287,8 @@ function vao_i18n_base() {
 			'Cliquez ici'                                     => 'Tsindrio eto',
 			'DEVENIR REVENDEUR'                               => 'HO MPIVAROTRA',
 			'Vous souhaitez distribuer nos produits ? Remplissez ce formulaire pour nous présenter votre projet et devenir l’un de nos revendeurs.' => 'Te hizara ny vokatray ve ianao ? Fenoy ity taratasy ity hampahafantarana anay ny tetikasanao ary ho iray amin’ireo mpivarotra anay.',
-			'DEMANDE D’ÉCHANTILLON'                           => 'FANGATAHANA SANTIONANY',
-			'Vous souhaitez découvrir nos produits ? Faites votre demande d’échantillon en remplissant simplement ce formulaire.' => 'Te hahafantatra ny vokatray ve ianao ? Angataho ny santionany amin’ny famenoana fotsiny ity taratasy ity.',
+			'DEMANDE D’INFORMATIONS'                          => 'FANGATAHANA FANAZAVANA',
+			'Vous souhaitez en savoir plus sur nos produits ? Faites votre demande d’informations en remplissant simplement ce formulaire.' => 'Te hahafantatra bebe kokoa momba ny vokatray ve ianao ? Angataho ny fanazavana ilainao amin’ny famenoana fotsiny ity taratasy ity.',
 			"Depuis plus de 20 ans, SDOI s'inscrit comme un acteur engagé dans le développement de l'industrie de l'hygiène et de l'entretien à Madagascar. Portée par une volonté forte de valoriser le « Vita Malagasy », l'entreprise place la production locale et l'innovation industrielle au cœur de sa stratégie." => 'Nandritra ny 20 taona mahery, ny SDOI dia nandray anjara mavitrika tamin’ny fampandrosoana ny sehatry ny indostrian’ny fahadiovana sy ny fikojakojana eto Madagasikara. Entin’ny finiavana hanandratra ny vokatra « Vita Malagasy », dia apetraky ny orinasa ho laharam-pahamehana ny famokarana eto an-toerana sy ny fanavaozana ara-indostria.',
 			'Nos produits'                                    => 'Ny vokatray',
 		),
@@ -464,7 +475,7 @@ add_action( 'admin_init', 'vao_pll_setup' );
  * Version des traductions malagasy validées par le client. La changer réécrit une fois dans Polylang
  * toutes les chaînes du dictionnaire, y compris celles déjà remplies (propositions antérieures).
  */
-const VAO_MG_REVISION = 'client-2026-11-13';
+const VAO_MG_REVISION = 'client-2026-11-25';
 
 /**
  * Pré-remplit les traductions malagasy encore vides (Langues > Traductions des chaînes).

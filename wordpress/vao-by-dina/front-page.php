@@ -36,7 +36,7 @@ $vao_usages = array(
 	'<path d="M6 27v-6l4-7h20l4 7v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2ZM6 21h28M12 29v3M28 29v3"/><circle cx="12" cy="25" r="1.5"/><circle cx="28" cy="25" r="1.5"/><circle cx="14" cy="7" r="2"/><circle cx="21" cy="5" r="2.5"/><circle cx="27" cy="8" r="1.5"/>',
 );
 
-// Une image envoyée depuis le Personnaliser remplace le collage de photos de la maquette.
+// Une image envoyée depuis le Personnaliser remplace la grille de photos.
 $vao_engagement_custom = get_theme_mod( 'vao_engagement_image' );
 
 $vao_selection = array(
@@ -47,14 +47,19 @@ $vao_selection = array(
 
 $vao_cta = array(
 	array( 1, 'orange', vao_url( 'nous-contacter', 'distributeur' ) ),
-	array( 2, 'pink', vao_url( 'nous-contacter', 'information' ) ),
-	array( 3, 'navy', vao_url( 'nous-contacter', 'candidature' ) ),
+	array( 2, 'violet', vao_url( 'nous-contacter', 'information' ) ),
+	array( 3, 'violet-dark', vao_url( 'nous-contacter', 'candidature' ) ),
 );
 
+// array( clé du Personnaliser, intitulé, icône SVG ).
 $vao_services = array(
-	array( 'marketing', 'Service Marketing', 'pink' ),
-	array( 'commercial', 'Service Commercial', 'yellow' ),
-	array( 'grandcompte', 'Service Grand Compte', 'orange' ),
+	array( 'marketing', 'Service Marketing', '<path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>' ),
+	array( 'commercial', 'Service Commercial', '<path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>' ),
+	array( 'grandcompte', 'Service Grand Compte', '<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 10h4a1 1 0 0 1 1 1v10M2.5 21h19"/><path d="M8 8h3M8 12h3M8 16h3"/>' ),
+);
+$vao_link_icons = array(
+	'tel'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z"/></svg>',
+	'mail' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>',
 );
 
 $vao_testimonials = vao_items( 'vao_temoignage' );
@@ -66,7 +71,7 @@ $vao_reviews      = vao_items( 'vao_avis' );
 	<div class="home-sdoi-inner">
 		<div class="home-sdoi-brand">
 			<p class="home-sdoi-surtitre"><?php echo esc_html( vao_mod( 'about_surtitre' ) ); ?></p>
-			<?php // Le logo est recoloré en bleu marine par un masque CSS : l'image reste pour le texte alternatif et les dimensions. ?>
+			<?php // Le logo est recoloré en violet foncé par un masque CSS : l'image reste pour le texte alternatif et les dimensions. ?>
 			<span class="home-sdoi-logo" style="--logo: url('<?php echo esc_url( vao_mod( 'logo_sdoi' ) ); ?>');">
 				<img src="<?php echo esc_url( vao_mod( 'logo_sdoi' ) ); ?>" alt="<?php echo esc_attr( 'SDOI – ' . vao_t( 'Savons et Détergents de l’Océan Indien' ) ); ?>" width="495" height="209">
 			</span>
@@ -93,12 +98,11 @@ $vao_reviews      = vao_items( 'vao_avis' );
 		<svg class="timeline-art" viewBox="0 0 1440 260" aria-hidden="true" focusable="false">
 			<defs>
 				<linearGradient id="vao-timeline-gradient" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="1390" y2="0">
-					<stop offset="0" stop-color="#5c63e0"/>
-					<stop offset="0.25" stop-color="#a038b0"/>
-					<stop offset="0.5" stop-color="#e0367c"/>
-					<stop offset="0.7" stop-color="#ec7438"/>
-					<stop offset="0.82" stop-color="#f29a1f"/>
-					<stop offset="1" stop-color="#fadd7a"/>
+					<stop offset="0" stop-color="#5a2596"/>
+					<stop offset="0.3" stop-color="#7b35c1"/>
+					<stop offset="0.55" stop-color="#9a5bdc"/>
+					<stop offset="0.75" stop-color="#f39200"/>
+					<stop offset="1" stop-color="#ffb547"/>
 				</linearGradient>
 			</defs>
 			<g class="tl-links" fill="none">
@@ -182,9 +186,15 @@ $vao_reviews      = vao_items( 'vao_avis' );
 			<?php if ( $vao_engagement_custom ) : ?>
 				<img src="<?php echo esc_url( vao_mod( 'engagement_image' ) ); ?>" alt="<?php echo esc_attr( vao_t( 'Notre engagement' ) ); ?>" width="1345" height="1565" loading="lazy">
 			<?php else : ?>
-				<?php for ( $vao_n = 1; $vao_n <= 3; $vao_n++ ) : ?>
-					<img class="engagement-photo engagement-photo-<?php echo (int) $vao_n; ?>" src="<?php echo esc_url( vao_img( 'accueil/engagement-' . $vao_n . '.jpg' ) ); ?>" alt="<?php echo esc_attr( 1 === $vao_n ? vao_t( 'Notre engagement' ) : '' ); ?>" width="796" height="528" loading="lazy">
-				<?php endfor; ?>
+				<?php // Grille régulière (retour client : le collage de photos inclinées faisait désordre) ; agrandissement via la galerie de ui.js. ?>
+				<div class="engagement-photos">
+					<?php for ( $vao_n = 1; $vao_n <= 3; $vao_n++ ) : ?>
+						<?php $vao_src = vao_img( 'accueil/engagement-' . $vao_n . '.jpg' ); ?>
+						<a class="engagement-photo engagement-photo-<?php echo (int) $vao_n; ?>" href="<?php echo esc_url( $vao_src ); ?>" data-lightbox="engagement">
+							<img src="<?php echo esc_url( $vao_src ); ?>" alt="<?php echo esc_attr( vao_t( 'Notre engagement' ) . ' – ' . sprintf( vao_t( 'Photo %d' ), $vao_n ) ); ?>" width="796" height="528" loading="lazy">
+						</a>
+					<?php endfor; ?>
+				</div>
 			<?php endif; ?>
 			<div class="home-engagement-icons" aria-hidden="true">
 				<?php foreach ( $vao_usages as $vao_path ) : ?>
@@ -278,20 +288,28 @@ $vao_reviews      = vao_items( 'vao_avis' );
 		<div class="home-team-grid">
 			<?php
 			foreach ( $vao_services as $vao_service ) :
-				list( $vao_key, $vao_name, $vao_color ) = $vao_service;
+				list( $vao_key, $vao_name, $vao_svg ) = $vao_service;
 				$vao_tel   = vao_mod( $vao_key . '_tel' );
+				$vao_wa    = vao_whatsapp_link( $vao_tel );
 				$vao_email = vao_mod( $vao_key . '_email' );
 				?>
 				<div class="team-card">
-					<h3 class="<?php echo esc_attr( $vao_color ); ?>"><?php vao_e( $vao_name ); ?></h3>
-					<?php if ( $vao_tel ) : ?>
-						<a href="<?php echo esc_url( vao_tel_link( $vao_tel ) ); ?>"><?php echo esc_html( $vao_tel ); ?></a>
-					<?php endif; ?>
-					<?php if ( $vao_email && is_email( $vao_email ) ) : ?>
-						<a href="<?php echo esc_url( 'mailto:' . $vao_email ); ?>"><?php echo esc_html( $vao_email ); ?></a>
-					<?php elseif ( $vao_email ) : ?>
-						<span><?php echo esc_html( $vao_email ); ?></span>
-					<?php endif; ?>
+					<span class="team-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><?php echo $vao_svg; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG fixe du thème. ?></svg></span>
+					<h3><?php vao_e( $vao_name ); ?></h3>
+					<?php // Appel et WhatsApp sur deux lignes distinctes : le visiteur choisit clairement l'action. ?>
+					<ul class="team-links">
+						<?php if ( $vao_tel ) : ?>
+							<li><a class="team-link" href="<?php echo esc_url( vao_tel_link( $vao_tel ) ); ?>" aria-label="<?php echo esc_attr( sprintf( vao_t( 'Appeler le %s' ), $vao_tel ) ); ?>"><?php echo $vao_link_icons['tel']; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG fixe du thème. ?><span><?php echo esc_html( $vao_tel ); ?></span></a></li>
+						<?php endif; ?>
+						<?php if ( $vao_wa ) : ?>
+							<li><a class="team-link team-link--wa" href="<?php echo esc_url( $vao_wa ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( sprintf( vao_t( 'Écrire sur WhatsApp au %s' ), $vao_tel ) ); ?>"><?php echo vao_whatsapp_icon(); // phpcs:ignore WordPress.Security.EscapeOutput -- SVG fixe du thème. ?><span><?php vao_e( 'Écrire sur WhatsApp' ); ?></span></a></li>
+						<?php endif; ?>
+						<?php if ( $vao_email && is_email( $vao_email ) ) : ?>
+							<li><a class="team-link" href="<?php echo esc_url( 'mailto:' . $vao_email ); ?>"><?php echo $vao_link_icons['mail']; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG fixe du thème. ?><span><?php echo esc_html( $vao_email ); ?></span></a></li>
+						<?php elseif ( $vao_email ) : ?>
+							<li><span class="team-link"><?php echo $vao_link_icons['mail']; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG fixe du thème. ?><span><?php echo esc_html( $vao_email ); ?></span></span></li>
+						<?php endif; ?>
+					</ul>
 				</div>
 			<?php endforeach; ?>
 		</div>

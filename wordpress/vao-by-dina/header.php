@@ -32,7 +32,7 @@ $vao_start  = isset( $vao_starts[ $vao_view ] ) && $vao_starts[ $vao_view ] < co
 
 <header class="site-header">
 	<a class="header-logo" href="<?php echo esc_url( $vao_home ); ?>">
-		<img src="<?php echo esc_url( vao_mod( 'logo_header' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'VAO' ); ?>" width="1167" height="485">
+		<img src="<?php echo esc_url( vao_mod( 'logo_header' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'VAO' ); ?>" width="640" height="242">
 	</a>
 
 	<nav class="header-nav" id="site-nav" aria-label="<?php echo esc_attr( vao_t( 'Menu' ) ); ?>">
@@ -62,9 +62,10 @@ $vao_start  = isset( $vao_starts[ $vao_view ] ) && $vao_starts[ $vao_view ] < co
 			<?php vao_language_switcher(); ?>
 		</div>
 		<?php if ( $vao_catalogue ) : ?>
-			<a class="catalogue-btn" href="<?php echo esc_url( $vao_catalogue ); ?>" download>
+			<?php // Consultation en ligne dans un nouvel onglet (lecteur PDF du navigateur), plus de téléchargement forcé. ?>
+			<a class="catalogue-btn" href="<?php echo esc_url( $vao_catalogue ); ?>" target="_blank" rel="noopener noreferrer">
 				<?php vao_e( 'Catalogue' ); ?>
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
 			</a>
 		<?php endif; ?>
 	</div>

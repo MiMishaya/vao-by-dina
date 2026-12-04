@@ -15,7 +15,7 @@
   font-style: italic;
   font-size: clamp(1.8rem, 3.2vw, 2.9rem);
   line-height: 1.15;
-  color: #f5a000;
+  color: #f39200;
   text-align: center;
   margin-bottom: 0.6rem;
 }
@@ -23,11 +23,11 @@
 /* ============== GAMME ============== */
 /* Couleur propre à chaque gamme (titre) et à sa croix « + », selon le slug utilisé par le menu. */
 .gamme { --gamme-color: var(--vao-violet); --plus-color: var(--vao-gold); position: relative; margin-bottom: 2.6rem; }
-.gamme--menage { --gamme-color: #3384d2; --plus-color: #3384d2; }
-.gamme--savonbar { --gamme-color: #f7c600; }
-.gamme--toilette { --gamme-color: #e09a12; }
-.gamme--detergent { --gamme-color: #164f9b; }
-.gamme--detergent-barre { --gamme-color: #164f9b; }
+.gamme--menage { --gamme-color: #5a2596; --plus-color: #7b35c1; }
+.gamme--savonbar { --gamme-color: #f39200; }
+.gamme--toilette { --gamme-color: #9a5bdc; }
+.gamme--detergent { --gamme-color: #7b35c1; }
+.gamme--detergent-barre { --gamme-color: #7b35c1; }
 
 .gamme-title {
   font-family: var(--vao-font-title);
@@ -104,12 +104,12 @@
   font-weight: 800;
   font-size: clamp(1.6rem, 2.6vw, 2.3rem);
   line-height: 1;
-  color: #24318f;
+  color: #5a2596;
   overflow-wrap: anywhere;
 }
 .prod-logo { display: block; height: 46px; width: auto; max-width: 160px; object-fit: contain; object-position: left bottom; }
 .prod-meta {
-  --meta-color: #2d3a8c;
+  --meta-color: #5a2596;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -119,12 +119,12 @@
   color: var(--meta-color);
 }
 .prod-meta strong { font-weight: 700; }
-/* Poids et conditionnement aux couleurs de la marque (maquette). */
-.prod-card--vao-citron .prod-meta { --meta-color: #c2d40a; }
-.prod-card--vao-lemon .prod-meta { --meta-color: #1e9a46; }
-.prod-card--vao-line .prod-meta { --meta-color: #1d4a8f; }
-.prod-card--vao-hotel .prod-meta { --meta-color: #3a8fd3; }
-.prod-card--vao-magic .prod-meta { --meta-color: #8b3fc4; }
+/* Poids et conditionnement : une nuance violet / orange par marque (palette réduite, retour client). */
+.prod-card--vao-citron .prod-meta { --meta-color: #f39200; }
+.prod-card--vao-lemon .prod-meta { --meta-color: #d67f00; }
+.prod-card--vao-line .prod-meta { --meta-color: #5a2596; }
+.prod-card--vao-hotel .prod-meta { --meta-color: #9a5bdc; }
+.prod-card--vao-magic .prod-meta { --meta-color: #7b35c1; }
 .gamme--detergent .prod-card--vao-line .prod-meta strong { font-weight: 400; }
 
 /* ============== CROIX « + » ============== */
@@ -197,4 +197,11 @@ button.row-plus:hover { transform: scale(1.12); }
   .prod-name { font-size: 1.9rem; }
   .row-plus { align-self: center; margin-bottom: 0; }
   .row-plus-spacer { display: none; }
+}
+
+/* Ordinateur : textes réduits d'environ 10-15 % (retour client : tailles jugées trop grandes). */
+@media (min-width: 1024px) {
+  .gamme-title { font-size: clamp(1.4rem, 1.9vw, 1.7rem); }
+  .gamme-text { font-size: 14px; }
+  .prod-name { font-size: clamp(1.5rem, 2.2vw, 2rem); }
 }
