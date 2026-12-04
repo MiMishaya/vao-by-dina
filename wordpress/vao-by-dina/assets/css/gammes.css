@@ -127,6 +127,39 @@
 .prod-card--vao-magic .prod-meta { --meta-color: #7b35c1; }
 .gamme--detergent .prod-card--vao-line .prod-meta strong { font-weight: 400; }
 
+/* ============== SAVON DE MÉNAGE : UNE RANGÉE PAR COULEUR ============== */
+.gamme-color + .gamme-color { margin-top: 1.8rem; }
+.gamme-color-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+  font-family: var(--vao-font-title);
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--gamme-color);
+}
+/* Pastille = couleur réelle du savon (pas la palette du site), bordure pour que le blanc reste visible. */
+.gamme-color-dot {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--swatch, #ccc);
+  border: 2px solid rgba(0, 0, 0, 0.15);
+}
+.gamme-color-count { font-size: 0.8em; font-weight: 600; color: #6b6b6b; }
+.gamme-color--blanc { --swatch: #ffffff; }
+.gamme-color--mavo, .gamme-color--jaune { --swatch: #f2c230; }
+.gamme-color--marron { --swatch: #7a4a26; }
+.gamme-color--or { --swatch: linear-gradient(135deg, #f6d77a, #c99a2e); }
+.gamme-color--rouge { --swatch: #c62828; }
+.gamme-color--rose { --swatch: #e57fa8; }
+.gamme-color--vert { --swatch: #3a9b4b; }
+.gamme-color--bleu { --swatch: #2e6fd1; }
+.gamme-color--noir { --swatch: #222222; }
+.gamme-color--autres { --swatch: linear-gradient(135deg, #7b35c1, #f39200); }
+
 /* ============== CROIX « + » ============== */
 .row-plus {
   flex: 0 0 44px;
@@ -165,6 +198,26 @@ button.row-plus:hover { transform: scale(1.12); }
   transition: grid-template-rows 0.35s ease, visibility 0s;
 }
 
+/* Bouton « Replier » en bas de la zone dépliée. */
+.row-less-wrap { display: flex; justify-content: center; padding: 0.4rem 0 1rem; }
+.row-less {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.45rem 1.3rem;
+  background: #fff;
+  border: 2px solid var(--plus-color, var(--vao-violet));
+  border-radius: 999px;
+  color: var(--plus-color, var(--vao-violet));
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.row-less span { font-size: 22px; line-height: 1; }
+.row-less:hover, .row-less:focus-visible { background: var(--plus-color, var(--vao-violet)); color: #fff; }
+.row-less:focus-visible { outline: 2px solid var(--plus-color, var(--vao-violet)); outline-offset: 2px; }
+
 /* Logos grisés en bas de page */
 .gammes-page + .brand-strip { margin-bottom: 1rem; }
 
@@ -195,6 +248,8 @@ button.row-plus:hover { transform: scale(1.12); }
   .prod-thumb { min-height: 180px; }
   .prod-thumb img { max-height: 190px; }
   .prod-name { font-size: 1.9rem; }
+  .gamme-color-title { font-size: 1.05rem; }
+  .gamme-color + .gamme-color { margin-top: 1.4rem; }
   .row-plus { align-self: center; margin-bottom: 0; }
   .row-plus-spacer { display: none; }
 }

@@ -263,3 +263,14 @@
 - Qui sommes-nous : bandeau gage qualité #7b35c19c, textes sous les valeurs en noir ; chiffres clés revenus aux couleurs d'origine (exception à la palette)
 - Produits : 38 produits ajoutés depuis VAO/Elément/Savons + catalogue PDF (vao_maybe_upgrade_v7 / option vao_content_v7, img/produits) ; écarts catalogue / cartons et visuels incertains à faire valider par le client
 - Thème assets/img est gitignoré : penser à envoyer logos/, maquette/qsn-labo.*, produits/ à la main (ou ZIP build.ps1)
+
+- Savon de ménage regroupé par couleur (template-gammes.php, gammes.css, strings/gammes.php) : une rangée par couleur avec pastille, titre et nombre, « + » par couleur si plus de 3 produits ; couleur lue dans le texte alternatif / nom du produit (aucun champ en base), sinon groupe « Autres » ; MG Fotsy / Mavo / Marron / Or (texte client) — à vérifier en local (site arrêté)
+## 2026-12-04 — Retours suite (logo vertical, carrousels, gammes, pied de page)
+- Logo en-tête vertical (`_007` client) → img/logos/logo-vao-vertical.png, onglet blanc suspendu ; renommé pour casser le cache, migration option vao_content_v8 ; VAO_VERSION 2.6.3
+- Menu déroulant sans puces ni losange ; vague du pied de page abaissée, espaces réduits ; coordonnées sous SDOI (tél + mail sur une ligne, adresse dessous)
+- Photos « Notre engagement » en cascade inclinée défilant seule (home.js) ; cartes « Contactez l'équipe » resserrées
+- Carrousels « tous ou rien » : collaborateurs 1 / 2 / 3 / 4 cartes (mobile / tablette / PC / ≥1700 px), avis Facebook 1 (≤1199) / 2 (PC)
+- Gammes : bouton « Replier » en bas de zone + une seule zone dépliée à la fois (gammes.js) ; couleurs savon de ménage en FR (Mavo → Jaune, fusion), migration texte gamme vao_content_v9
+- Qui sommes-nous : textes valeurs et gages justifiés, dernière ligne centrée
+- MG à valider client : « Replier » = Akatony, couleurs Fotsy / Mavo / Mena / Maitso / Manga / Mainty ; VAO_MG_REVISION client-2026-12-04
+- Vérifié uniquement en aperçu Chrome headless (≥500 px) ; cache navigateur/serveur a masqué plusieurs changements en preprod → toujours envoyer functions.php (version)

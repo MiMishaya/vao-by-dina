@@ -5,6 +5,7 @@
  * Page « Nos marques » : catalogue des produits, gamme par gamme (menu « Nos marques » et ses ancres).
  * Gammes, textes de présentation (Description de la gamme) et produits : menu « Produits ».
  * Les 3 premiers produits de chaque gamme sont visibles, les suivants se déplient avec le bouton « + ».
+ * Savon de ménage : une rangée par couleur (Blanc, Mavo, Marron, Or…), chacune avec son propre « + ».
  * Un produit qui porte exactement le nom d'un logo de marque (ex. « VAO Citron ») affiche ce logo à la place du nom.
  */
 
@@ -125,6 +126,66 @@ $vao_product_row = function ( $products, $after ) use ( $vao_img_tag, $vao_logos
 };
 
 /*
+ * 3 premiers produits visibles, les suivants dans une zone repliée ouverte par le « + » ($extra_id : id de cette zone).
+ */
+$vao_rows_block = function ( $products, $extra_id ) use ( $vao_product_row ) {
+	$rows   = array_chunk( $products, 3 );
+	$first  = array_shift( $rows );
+	$spacer = '<div class="row-plus-spacer" aria-hidden="true"></div>';
+	$plus   = $rows
+		? '<button type="button" class="row-plus" aria-expanded="false" aria-controls="' . esc_attr( $extra_id ) . '" aria-label="' . esc_attr( vao_t( 'Voir plus de produits' ) ) . '"><span aria-hidden="true">+</span></button>'
+		: $spacer; // 3 produits ou moins : rien à déplier, pas de « + ».
+	$vao_product_row( $first, $plus );
+	if ( $rows ) {
+		echo '<div class="extra-rows" id="' . esc_attr( $extra_id ) . '"><div class="extra-rows-inner">';
+		foreach ( $rows as $row ) {
+			$vao_product_row( $row, $spacer );
+		}
+		// Second bouton en bas de la zone dépliée : évite de remonter jusqu'au « + » pour replier (retour client).
+		echo '<div class="row-less-wrap"><button type="button" class="row-less" data-target="' . esc_attr( $extra_id ) . '"><span aria-hidden="true">&minus;</span> ' . esc_html( vao_t( 'Replier' ) ) . '</button></div>';
+		echo '</div></div>';
+	}
+};
+
+/*
+ * Savon de ménage : une rangée par couleur (retour client déc. 2026). La couleur est lue dans le texte alternatif
+ * ou le nom du produit (« Savon de ménage Marron U20 ») : aucun champ à remplir dans l'admin. Un produit sans
+ * couleur reconnue va dans « Autres ». Ordre des groupes = ordre de ce tableau (Blanc, Jaune, Marron, Or : texte client).
+ */
+$vao_color_gammes = array( 'menage' );
+// Libellés en français (« Mavo » affiché « Jaune », demande client) ; traduits en malagasy dans inc/i18n.php.
+$vao_colors       = array(
+	'blanc'  => 'Blanc',
+	'jaune'  => 'Jaune',
+	'marron' => 'Marron',
+	'or'     => 'Or',
+	'rouge'  => 'Rouge',
+	'rose'   => 'Rose',
+	'vert'   => 'Vert',
+	'bleu'   => 'Bleu',
+	'noir'   => 'Noir',
+	'autres' => 'Autres',
+);
+$vao_by_color = function ( $products ) use ( $vao_colors ) {
+	$groups = array_fill_keys( array_keys( $vao_colors ), array() );
+	foreach ( $products as $product ) {
+		$text  = remove_accents( get_post_meta( $product->ID, '_vao_alt', true ) . ' ' . get_the_title( $product ) );
+		// Les fiches disent « Mavo » (jaune en malagasy) : rangées avec le jaune.
+		$text  = preg_replace( '/\bmavo\b/i', 'jaune', $text );
+		$color = 'autres';
+		foreach ( array_keys( $vao_colors ) as $slug ) {
+			// Mot entier : « Or » ne doit pas être trouvé dans « Original ».
+			if ( 'autres' !== $slug && preg_match( '/\b' . $slug . '\b/i', $text ) ) {
+				$color = $slug;
+				break;
+			}
+		}
+		$groups[ $color ][] = $product;
+	}
+	return array_filter( $groups );
+};
+
+/*
  * Sections affichées. La maquette regroupe le détergent en barre sous « Détergent » (même grille que la poudre),
  * alors que le menu garde deux entrées : la gamme rattachée garde son ancre sur son texte.
  */
@@ -166,14 +227,8 @@ foreach ( vao_gammes() as $vao_gamme ) {
 		<?php
 		foreach ( $vao_sections as $vao_section ) :
 			$vao_gamme  = $vao_section['term'];
-			$vao_rows   = array_chunk( $vao_section['products'], 3 );
-			$vao_first  = array_shift( $vao_rows );
-			$vao_extra  = 'gamme-plus-' . $vao_gamme->slug;
-			$vao_spacer = '<div class="row-plus-spacer" aria-hidden="true"></div>';
-			$vao_plus   = $vao_rows
-				? '<button type="button" class="row-plus" aria-expanded="false" aria-controls="' . esc_attr( $vao_extra ) . '" aria-label="' . esc_attr( vao_t( 'Voir plus de produits' ) ) . '"><span aria-hidden="true">+</span></button>'
-				: $vao_spacer; // 3 produits ou moins : rien à déplier, pas de « + ».
 			$vao_text   = $vao_gamme_text( $vao_gamme );
+			$vao_groups = in_array( $vao_gamme->slug, $vao_color_gammes, true ) ? $vao_by_color( $vao_section['products'] ) : array();
 			?>
 			<section class="gamme gamme--<?php echo esc_attr( $vao_gamme->slug ); ?>" id="<?php echo esc_attr( $vao_gamme->slug ); ?>">
 				<h2 class="gamme-title"><?php vao_e( $vao_section['subs'] ? 'Détergent' : $vao_gamme->name ); ?></h2>
@@ -187,17 +242,19 @@ foreach ( vao_gammes() as $vao_gamme ) {
 					</div>
 				<?php endforeach; ?>
 
-				<?php $vao_product_row( $vao_first, $vao_plus ); ?>
-				<?php if ( $vao_rows ) : ?>
-					<div class="extra-rows" id="<?php echo esc_attr( $vao_extra ); ?>">
-						<div class="extra-rows-inner">
-							<?php
-							foreach ( $vao_rows as $vao_row ) {
-								$vao_product_row( $vao_row, $vao_spacer );
-							}
-							?>
+				<?php if ( count( $vao_groups ) > 1 ) : ?>
+					<?php foreach ( $vao_groups as $vao_color => $vao_color_products ) : ?>
+						<div class="gamme-color gamme-color--<?php echo esc_attr( $vao_color ); ?>">
+							<h3 class="gamme-color-title">
+								<span class="gamme-color-dot" aria-hidden="true"></span>
+								<?php vao_e( $vao_colors[ $vao_color ] ); ?>
+								<span class="gamme-color-count">(<?php echo (int) count( $vao_color_products ); ?>)</span>
+							</h3>
+							<?php $vao_rows_block( $vao_color_products, 'gamme-plus-' . $vao_gamme->slug . '-' . $vao_color ); ?>
 						</div>
-					</div>
+					<?php endforeach; ?>
+				<?php else : ?>
+					<?php $vao_rows_block( $vao_section['products'], 'gamme-plus-' . $vao_gamme->slug ); ?>
 				<?php endif; ?>
 			</section>
 		<?php endforeach; ?>

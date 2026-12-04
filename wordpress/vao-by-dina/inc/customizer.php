@@ -62,7 +62,7 @@ function vao_customizer_base_fields() {
 	return array_merge(
 		array(
 			// Logos et coordonnées.
-			'logo_header'           => array( 'vao_general', "Logo de l'en-tête (PNG transparent, couleur : posé sur un badge blanc)", 'image', vao_img( 'logos/logo-vao-principal.png' ) ),
+			'logo_header'           => array( 'vao_general', "Logo de l'en-tête (PNG transparent, format vertical)", 'image', vao_img( 'logos/logo-vao-vertical.png' ) ),
 			'logo_sdoi'             => array( 'vao_general', 'Logo SDOI (accueil)', 'image', vao_img( 'Render element 02/Element-03.png' ) ),
 			'logo_vao'              => array( 'vao_general', 'Logo VAO | SDOI blanc (pied de page, PNG transparent)', 'image', vao_img( 'logos/logo-vao-sdoi-footer.png' ) ),
 			'siege'                 => array( 'vao_general', 'Siège social', 'text', 'Aranta - BP 108 Mahajanga 401 - Madagascar' ),

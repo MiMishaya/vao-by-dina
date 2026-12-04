@@ -226,17 +226,32 @@
 
 /* Photos en grille régulière (remplace le collage incliné) : la 1re en large, les deux autres côte à côte. */
 .home-engagement-visual { position: relative; }
-.engagement-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.engagement-photo {
-  display: block;
-  overflow: hidden;
-  border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(90, 37, 150, 0.16);
+/* Photos « Notre engagement » en cascade (maquette client du 04/12) : grande photo droite en bas à gauche,
+   les suivantes remontent vers le haut à droite, de plus en plus inclinées, la dernière délavée.
+   Ordre et rotation automatique : home.js (data-depth). Ordre de la maquette : photo 3 devant, photo 1 au fond (aussi sans JS). */
+.engagement-photos {
+  position: relative;
+  aspect-ratio: 1 / 0.98;
 }
-.engagement-photo-1 { grid-column: 1 / -1; }
-.engagement-photo img { width: 100%; height: 100%; aspect-ratio: 796 / 528; object-fit: cover; transition: transform 0.35s ease; }
-.engagement-photo:hover img, .engagement-photo:focus-visible img { transform: scale(1.04); }
+.engagement-photo {
+  position: absolute; left: 0; bottom: 0;
+  width: 64%;
+  aspect-ratio: 796 / 528;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 14px 30px rgba(90, 45, 10, 0.28);
+  transform-origin: left bottom;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease, filter 0.8s ease;
+  cursor: pointer;
+}
+.engagement-photo img { width: 100%; height: 100%; object-fit: cover; }
+.engagement-photo[data-depth="0"], .engagement-photos:not([data-ready]) .engagement-photo-3 { z-index: 3; transform: none; }
+.engagement-photo[data-depth="1"], .engagement-photos:not([data-ready]) .engagement-photo-2 { z-index: 2; transform: translate(27%, -66%) rotate(8deg); }
+.engagement-photo[data-depth="2"], .engagement-photos:not([data-ready]) .engagement-photo-1 { z-index: 1; transform: translate(50%, -118%) rotate(13deg); opacity: 0.55; filter: sepia(0.35) brightness(1.08); }
+.engagement-photo[data-depth="0"]:hover { transform: translateY(-6px); }
+.engagement-photo:not([data-depth="0"]):hover { opacity: 1; filter: none; }
 .engagement-photo:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .engagement-photo { transition: none; } }
 .home-engagement-visual.is-custom img { width: 100%; border-radius: 12px; }
 .home-engagement-icons { display: flex; justify-content: center; gap: clamp(16px, 4vw, 48px); margin: 22px auto 0; }
 .home-engagement-icons span {
@@ -369,12 +384,12 @@
 .home-team { padding: 46px 0 14px; }
 .home-team .container { max-width: calc(1034px + 3rem); }
 .home-team .section-title { margin-bottom: 14px; }
-.home-team-intro { margin: 0 0 38px; font-size: 18px; line-height: 26px; font-weight: 700; color: #555; text-align: justify; }
-.home-team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.home-team-intro { margin: 0 0 24px; font-size: 18px; line-height: 26px; font-weight: 700; color: #555; text-align: justify; }
+.home-team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 /* Cartes sobres (retour client : trop de couleurs) : fond blanc, barre d'accent violette, liens en gris foncé. */
 .team-card {
   display: flex; flex-direction: column; align-items: center;
-  padding: 26px 22px 22px;
+  padding: 18px 16px 14px;
   border: 1px solid #e7dcf4;
   border-top: 4px solid #7b35c1;
   border-radius: 12px;
@@ -387,23 +402,23 @@
 .team-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(90, 37, 150, 0.14); }
 .team-card-icon {
   display: flex; align-items: center; justify-content: center;
-  width: 58px; height: 58px;
-  margin-bottom: 14px;
+  width: 46px; height: 46px;
+  margin-bottom: 8px;
   border-radius: 50%;
   background: #f3ecfb;
   color: #7b35c1;
 }
-.team-card-icon svg { width: 28px; height: 28px; }
+.team-card-icon svg { width: 23px; height: 23px; }
 /* Le titre absorbe la hauteur libre : les liens restent alignés d'une carte à l'autre
    quand un intitulé passe sur deux lignes (malagasy). */
-.team-card h3 { flex: 1 0 auto; font-size: 20px; line-height: 1.3; font-weight: 700; color: #5a2596; margin-bottom: 16px; }
-.team-links { list-style: none; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.team-card h3 { flex: 1 0 auto; font-size: 18px; line-height: 1.3; font-weight: 700; color: #5a2596; margin-bottom: 8px; }
+.team-links { list-style: none; display: flex; flex-direction: column; gap: 0; width: 100%; }
 .team-link {
   display: flex; align-items: center; justify-content: center; gap: 9px;
-  padding: 6px 8px;
+  padding: 4px 8px;
   border-radius: 8px;
   color: #3a3a3a;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.35;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -433,9 +448,9 @@ a.team-link--wa:hover, a.team-link--wa:focus-visible { background: #fff4e3; colo
 /* Trois colonnes étroites : les e-mails étaient coupés au milieu. */
 @media (min-width: 761px) and (max-width: 960px) {
   .home-team-grid { gap: 1.2rem; }
-  .team-card { padding: 22px 12px 18px; }
+  .team-card { padding: 16px 12px 12px; }
   .team-card h3 { font-size: 18px; }
-  .team-link { font-size: 14px; gap: 6px; padding: 6px 4px; }
+  .team-link { font-size: 14px; gap: 6px; padding: 4px 4px; }
 }
 /* Le surtitre malagasy, plus long, se coupait sur son trait d'union dans la colonne du logo. */
 .home-sdoi-surtitre:lang(mg) { white-space: nowrap; font-size: clamp(16px, 1.45vw, 20px); }
@@ -559,7 +574,7 @@ a.team-link--wa:hover, a.team-link--wa:focus-visible { background: #fff4e3; colo
   /* Colonne étroite : le justifié creusait de grands blancs (surtout avec les mots malagasy). */
   .home-sdoi-text p, .home-histoire-text, .engagement-card p, .form-card-text, .home-team-intro { text-align: left; }
   .home-engagement-visual.is-custom .home-engagement-icons { width: auto; justify-content: center; gap: 16px; }
-  .team-card h3 { font-size: 19px; margin-bottom: 0.8rem; }
+  .team-card h3 { font-size: 18px; margin-bottom: 0.5rem; }
   .team-link { font-size: 16px; }
 }
 
@@ -578,7 +593,33 @@ a.team-link--wa:hover, a.team-link--wa:focus-visible { background: #fff4e3; colo
   .home-team-intro { font-size: 16px; line-height: 24px; }
 }
 
+/* Tablette / mobile : un avis à la fois, centré entre les flèches (les voisins coupés au bord faisaient brouillon).
+   Le fond gris passe sur l'image car la figure occupe toute la largeur du carrousel. */
+@media (max-width: 1199px) {
+  .home-reviews .vao-carousel-track { gap: 0; padding-left: 0; padding-right: 0; }
+  .home-reviews .review-card {
+    flex: 0 0 100%;
+    display: flex; justify-content: center;
+    margin: 0;
+    padding: 0 48px;
+    background: none;
+    scroll-snap-align: center;
+  }
+  .home-reviews .review-card img { max-width: 100%; padding: 0.6rem; background: #f3f2f6; border-radius: 14px; }
+}
+/* PC : deux avis entiers par vue, jamais de capture coupée au bord (retour client : « tous ou rien »). */
+@media (min-width: 1200px) {
+  .home-reviews .vao-carousel-track { gap: 1rem; padding-left: 0; padding-right: 0; }
+  .home-reviews .review-card {
+    flex: 0 0 calc((100% - 1rem) / 2);
+    display: flex; justify-content: center;
+    margin: 0; padding: 0;
+    background: none;
+  }
+  .home-reviews .review-card img { max-width: 100%; padding: 0.6rem; background: #f3f2f6; border-radius: 14px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .temoignage-card, .selection-item img, .engagement-photo img, .form-card, .team-card { transition: none; }
+  .temoignage-card, .selection-item img, .form-card, .team-card { transition: none; }
   .team-card:hover { transform: none; }
 }

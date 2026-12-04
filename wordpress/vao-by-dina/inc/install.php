@@ -283,7 +283,7 @@ function vao_install_content() {
  */
 function vao_install_gammes_v2() {
 	$gammes = array(
-		'menage'          => array( 'Savon de ménage', '<p><strong>Le bon vieux réflexe de nos mamans, l’efficacité en plus !</strong></p><p>Que ce soit pour la grande lessive du week-end ou le petit coup de propre du soir, nos savons Blanc, Mavo, Marron et Or sont là pour vous simplifier la vie. Ils moussent bien, attrapent la saleté sans effort et s’adaptent à toutes les tâches du foyer.</p>' ),
+		'menage'          => array( 'Savon de ménage', '<p><strong>Le bon vieux réflexe de nos mamans, l’efficacité en plus !</strong></p><p>Que ce soit pour la grande lessive du week-end ou le petit coup de propre du soir, nos savons Blanc, Jaune, Marron et Or sont là pour vous simplifier la vie. Ils moussent bien, attrapent la saleté sans effort et s’adaptent à toutes les tâches du foyer.</p>' ),
 		'savonbar'        => array( 'Savon barre', '<p><strong>Trois références, à chacun son usage.</strong></p><p>Parce que chaque famille a ses habitudes, nous avons imaginé trois alliés pour votre quotidien :</p><ul><li>Vao Citron : grand format, parfum citron intense.</li><li>Vao Lemon : l’essentiel du quotidien, efficace et frais, au parfum citronné.</li><li>Vao Line Barre : format rectangulaire pratique, senteur douce pour toute la famille.</li></ul>' ),
 		'toilette'        => array( 'Savon de toilette', '<p><strong>Un doux moment de fraîcheur pour toute la famille.</strong></p><p>Parce que la peau de toute la famille mérite ce qu’il y a de plus doux, nos savons accompagnent vos petits et grands gestes du quotidien. De la toilette toute délicate de bébé au débarbouillage express des grands après une longue journée, profitez d’une mousse onctueuse et d’un parfum frais qui fait du bien.</p>' ),
 		'detergent'       => array( 'Détergent en poudre', '<p><strong>Faites briller vos vêtements et sentez la différence.</strong></p><p>Avec notre sélection de poudres lavantes, vous redonnez un coup d’éclat à vos habits préférés dès le premier lavage :</p><ul><li>Vao Line et ses 4 parfums gourmands</li><li>Vao Lemon (30g) pour une fraîcheur citronnée express</li><li>MAX (25g) et ses 5 senteurs pour varier les plaisirs à mini prix</li></ul>' ),
@@ -601,13 +601,14 @@ add_action( 'admin_init', 'vao_maybe_upgrade_v5', 15 );
  * Une seule fois.
  */
 function vao_maybe_upgrade_v6() {
-	if ( get_option( 'vao_content_v6' ) || ! current_user_can( 'manage_options' ) ) {
+	// Option v8 : relance après le passage au logo vertical (la v6 a pu tourner avec le logo horizontal).
+	if ( get_option( 'vao_content_v8' ) || ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-	if ( false !== strpos( (string) get_theme_mod( 'vao_logo_header' ), 'logos/logo-vao-header.' ) ) {
+	if ( preg_match( '#logos/logo-vao-(header|principal)\.#', (string) get_theme_mod( 'vao_logo_header' ) ) ) {
 		remove_theme_mod( 'vao_logo_header' );
 	}
-	update_option( 'vao_content_v6', VAO_VERSION );
+	update_option( 'vao_content_v8', VAO_VERSION );
 }
 add_action( 'admin_init', 'vao_maybe_upgrade_v6', 15 );
 
@@ -765,3 +766,19 @@ function vao_maybe_upgrade_v7() {
 	vao_install_produits_v7();
 }
 add_action( 'admin_init', 'vao_maybe_upgrade_v7', 15 );
+
+/**
+ * Couleurs du savon de ménage en français (retour client, décembre 2026) : « Mavo » devient « Jaune » dans le
+ * texte de la gamme. Seule la phrase d'origine est touchée : un texte réécrit dans l'admin est conservé. Une seule fois.
+ */
+function vao_maybe_upgrade_v9() {
+	if ( get_option( 'vao_content_v9' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$term = get_term_by( 'slug', 'menage', 'vao_gamme' );
+	if ( $term && false !== strpos( $term->description, 'Blanc, Mavo, Marron et Or' ) ) {
+		wp_update_term( $term->term_id, 'vao_gamme', array( 'description' => str_replace( 'Blanc, Mavo, Marron et Or', 'Blanc, Jaune, Marron et Or', $term->description ) ) );
+	}
+	update_option( 'vao_content_v9', VAO_VERSION );
+}
+add_action( 'admin_init', 'vao_maybe_upgrade_v9', 15 );

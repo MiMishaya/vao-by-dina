@@ -206,6 +206,15 @@ function vao_i18n_base() {
 			'Détergent'             => 'Vovo-tsavony',
 			'Savon Bar'             => 'Savony bara',
 			'Voir plus de produits' => 'Hijery vokatra hafa',
+			// Même mot que « Fermer » (déjà validé par le client) en attendant une traduction dédiée.
+			'Replier'               => 'Akatony',
+			// Couleurs du savon de ménage (titres des rangées) ; Marron et Or gardés tels quels, comme dans les textes MG du client.
+			'Blanc'                 => 'Fotsy',
+			'Jaune'                 => 'Mavo',
+			'Rouge'                 => 'Mena',
+			'Vert'                  => 'Maitso',
+			'Bleu'                  => 'Manga',
+			'Noir'                  => 'Mainty',
 		),
 		'Recherche'     => array(
 			'Résultats pour « %s »'       => 'Valin’ny fikarohana « %s »',
@@ -475,7 +484,7 @@ add_action( 'admin_init', 'vao_pll_setup' );
  * Version des traductions malagasy validées par le client. La changer réécrit une fois dans Polylang
  * toutes les chaînes du dictionnaire, y compris celles déjà remplies (propositions antérieures).
  */
-const VAO_MG_REVISION = 'client-2026-11-25';
+const VAO_MG_REVISION = 'client-2026-12-04';
 
 /**
  * Pré-remplit les traductions malagasy encore vides (Langues > Traductions des chaînes).

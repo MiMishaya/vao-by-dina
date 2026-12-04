@@ -186,8 +186,8 @@ $vao_reviews      = vao_items( 'vao_avis' );
 			<?php if ( $vao_engagement_custom ) : ?>
 				<img src="<?php echo esc_url( vao_mod( 'engagement_image' ) ); ?>" alt="<?php echo esc_attr( vao_t( 'Notre engagement' ) ); ?>" width="1345" height="1565" loading="lazy">
 			<?php else : ?>
-				<?php // Grille régulière (retour client : le collage de photos inclinées faisait désordre) ; agrandissement via la galerie de ui.js. ?>
-				<div class="engagement-photos">
+				<?php // Photos en cascade (maquette client du 04/12) ; rotation et ordre : home.js ; agrandissement : galerie de ui.js. ?>
+				<div class="engagement-photos" data-photo-stack>
 					<?php for ( $vao_n = 1; $vao_n <= 3; $vao_n++ ) : ?>
 						<?php $vao_src = vao_img( 'accueil/engagement-' . $vao_n . '.jpg' ); ?>
 						<a class="engagement-photo engagement-photo-<?php echo (int) $vao_n; ?>" href="<?php echo esc_url( $vao_src ); ?>" data-lightbox="engagement">

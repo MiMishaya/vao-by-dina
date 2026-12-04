@@ -118,3 +118,56 @@
   }, { rootMargin: '0px 0px -15% 0px' });
   io.observe(tl);
 })();
+
+// VAO - « Notre engagement » : photos en cascade (maquette client). La photo de devant passe
+// derrière toutes les 4,5 s ; un clic sur une photo du fond la ramène devant au lieu d'ouvrir la galerie.
+(function () {
+  var stack = document.querySelector('[data-photo-stack]');
+  if (!stack) return;
+  var photos = Array.prototype.slice.call(stack.querySelectorAll('.engagement-photo'));
+  if (photos.length < 2) return;
+  // Ordre de la maquette : la dernière photo devant, la première au fond.
+  var order = photos.slice().reverse();
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer = null;
+
+  function render() {
+    order.forEach(function (photo, depth) {
+      photo.setAttribute('data-depth', String(depth));
+      // Seule la photo de devant est atteignable au clavier : les autres sont cachées en partie.
+      photo.tabIndex = depth === 0 ? 0 : -1;
+    });
+  }
+  function bringFront(photo) {
+    var i = order.indexOf(photo);
+    if (i > 0) order = order.slice(i).concat(order.slice(0, i));
+    render();
+  }
+  function next() { bringFront(order[1]); }
+  function start() { if (!reduced && !timer) timer = setInterval(next, 4500); }
+  function stop() { clearInterval(timer); timer = null; }
+
+  // Phase de capture : passe avant la galerie de ui.js, branchée sur document.
+  stack.addEventListener('click', function (e) {
+    var photo = e.target.closest('.engagement-photo');
+    if (!photo || photo === order[0]) return;
+    e.preventDefault();
+    e.stopPropagation();
+    bringFront(photo);
+  }, true);
+  stack.addEventListener('mouseenter', stop);
+  stack.addEventListener('mouseleave', start);
+  stack.addEventListener('focusin', stop);
+  stack.addEventListener('focusout', start);
+
+  render();
+  stack.setAttribute('data-ready', '');
+  // Rotation seulement quand la pile est visible à l'écran.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) start(); else stop();
+    }).observe(stack);
+  } else {
+    start();
+  }
+})();

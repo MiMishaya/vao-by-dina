@@ -242,7 +242,7 @@ button.qsn-small-item { cursor: pointer; }
   text-transform: uppercase;
   color: #7b35c1;
 }
-.qsn-gage p { font-size: 15px; line-height: 1.45; text-align: center; }
+.qsn-gage p { font-size: 15px; line-height: 1.45; text-align: justify; text-align-last: center; hyphens: auto; }
 
 .qsn-certif-title {
   margin: clamp(2.5rem, 5.6vw, 80px) 0 clamp(1.2rem, 2.5vw, 36px);
@@ -315,6 +315,10 @@ button.qsn-small-item { cursor: pointer; }
   font-size: 15px;
   line-height: 1.45;
   color: #1a1a1a;
+  /* Justifié, dernière ligne centrée sous la pastille (demande client). */
+  text-align: justify;
+  text-align-last: center;
+  hyphens: auto;
 }
 /* État mis en avant de la maquette (carte du milieu), repris par la carte survolée */
 .qsn-valeurs-grid:not(:hover) .qsn-valeur:nth-child(2) .qsn-pill h3,
@@ -498,4 +502,26 @@ button.qsn-small-item { cursor: pointer; }
   .qsn-rse-intro { font-size: 15.5px; line-height: 24px; }
   .qsn-rse-item h3 { font-size: clamp(1.1rem, 1.4vw, 20px); }
   .qsn-rse-text { font-size: 14px; line-height: 24px; }
+}
+/* Mobile : une seule carte collaborateur, centrée entre les deux flèches (retour client : la carte était
+   décalée à gauche et la suivante dépassait à droite). Placé en fin de fichier pour passer après la règle
+   78 % (max-width 700px) qui la décalait. */
+/* Ordinateur : 3 cartes entières (4 sur grand écran), jamais de carte coupée au bord (retour client :
+   « tous ou rien »). La suivante démarre dans la zone masquée sous la flèche. */
+@media (min-width: 1200px) {
+  .qsn-collab-card { flex-basis: calc((100% - 2 * 31px) / 3); }
+}
+@media (min-width: 1700px) {
+  .qsn-collab-card { flex-basis: calc((100% - 3 * 31px) / 4); }
+}
+/* Tablette / iPad : deux cartes entières côte à côte, la suivante reste masquée sous la flèche. */
+@media (min-width: 701px) and (max-width: 1199px) {
+  .qsn-collab .vao-carousel-track { gap: 24px; }
+  .qsn-collab-card { flex-basis: calc((100% - 24px) / 2); }
+  .qsn-collab .section-subtitle { margin-left: 0; text-align: center; }
+}
+@media (max-width: 700px) {
+  .qsn-collab .vao-carousel-track { --qsn-arrow-zone: 38px; --qsn-pad: 44px; gap: 88px; }
+  .qsn-collab-card { flex-basis: 100%; scroll-snap-align: center; }
+  .qsn-collab .section-subtitle { margin-left: 0; text-align: center; }
 }
