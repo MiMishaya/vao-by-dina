@@ -106,6 +106,10 @@ body[data-contact="candidature"] { --contact-bg: #f1eef5; }
   overflow: hidden;
   box-shadow: 0 6px 22px rgba(60, 20, 110, 0.07);
 }
+/* Formulaire d'information simplifié (retours du 11/12) : la carte gardait la hauteur des longs formulaires,
+   d'où un grand vide sous les champs (retour client du 16/12). Hauteur ajustée au contenu, photo recadrée. */
+.contact-card:has(.contact-form--information) { min-height: 500px; }
+.contact-form--information { gap: 24px; padding-top: 26px; padding-bottom: 22px; }
 .contact-photo { position: relative; min-height: 320px; background: #eee; }
 .contact-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 

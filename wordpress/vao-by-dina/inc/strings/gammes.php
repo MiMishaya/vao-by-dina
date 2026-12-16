@@ -33,6 +33,9 @@ return array(
 		'Savon Noir'             => 'Savony Mainty',
 		'Autres savons'          => 'Savony hafa',
 
+		// Savon barre, texte corrigé par le client le 16/12/2026 (malagasy proposé, à faire valider).
+		"<strong>Trois références, à chacun son usage</strong>\nParce que chaque foyer a ses préférences, la gamme VAO décline son savoir-faire en trois barres multi-usages pratiques, économiques et ultra-efficaces pour tout nettoyer au quotidien.\n• Vao Citron : grand format, parfum citron intense.\n• Vao Lemon : l’essentiel du quotidien, efficace et frais, au parfum citronné.\n• Vao Line Barre : format rectangulaire pratique, senteur douce pour toute la famille."
+			=> "<strong>Karazany telo, mifanaraka amin’ny filàn’ny tsirairay</strong>\nSatria samy manana ny safidiny ny tokantrano tsirairay, dia manolotra savony bara telo ny VAO : azo ampiasaina amin’ny zavatra maro, mora ampiasaina, mahavonjy vola ary tena mahomby amin’ny fanadiovana andavanandro.\n• VAO Citron : savony lehibe habe, miaraka amin’ny hanitra voasarimakirana mahery.\n• VAO Lemon : ilaina isan’andro, mahomby sy mamelombelona, misy hanitra voasarimakirana.\n• VAO Line Barre : endrika mahitsizoro mora ampiasaina, hanitra malefaka ho an’ny fianakaviana manontolo.",
 		// Textes de la maquette (savon de toilette, détergents), clé = description française enregistrée.
 		"<strong>Prenez soin de votre peau au quotidien.</strong>\nDécouvrez notre gamme de savons de toilette alliant douceur, fraîcheur et hygiène. Des savons traditionnels aux savons parfumés et antiseptiques, profitez d’une peau propre, douce et agréablement parfumée."
 			=> "<strong>Karakarao isan’andro ny hoditrao.</strong>\nFantaro ny savony fandroanay izay mampiray ny halemy, ny hamamoana ary ny fahadiovana. Manomboka amin’ny savony nentim-paharazana ka hatramin’ny savony manitra sy antiseptika, ankafizo ny hoditra madio, malefaka ary manitra mahafinaritra.",

@@ -158,7 +158,9 @@
 
 /* ============== NOTRE ENGAGEMENT ============== */
 .home-engagement {
-  padding: 93px 0 98px;
+  /* Les bords déchirés font 5,36 % de la largeur : en dézoomant (page très large), ils dépassaient les 93/98 px
+     fixes et recouvraient le titre et les cartes blancs. Identique jusqu'à 1920 px, puis suit la déchirure. */
+  padding: max(93px, calc(5.36vw - 10px)) 0 max(98px, calc(5.36vw - 5px));
   position: relative;
   isolation: isolate;
 }

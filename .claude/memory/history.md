@@ -1,4 +1,4 @@
-# Historique des sessions
+﻿# Historique des sessions
 
 ## 2026-10-08 — Mise en place du kit Advences Claude Code
 
@@ -305,3 +305,5 @@
 - Revue du diff complet (lint PHP/JS, accolades CSS, champs obligatoires des formulaires, ancres de recherche, traductions MG) : pas de régression bloquante trouvée ; commentaire d'install.php mis à jour (seule image manquante : Or V3)
 - Logo d'en-tête : réduction tablette / mobile annulée à la demande de l'utilisateur (retour aux valeurs d'avant : 62 px ≤ 960, 52 px ≤ 480) ; photo Marron V3 remplacée par le rendu client du 15/12 (label SIM sur le carton) ; Or V3 toujours manquant ; VAO_VERSION 2.8.6
 - Or V3 : image de DÉMO composée (carton Or V27 + savon V3 recoloré orange, inscriptions V3 / X 30 MX) dans catalogue/or-v3.* pour la préprod — à remplacer par le vrai rendu client avant la mise en production
+- Retours client du 16/12 : texte Savon barre corrigé (« Trois références… », MG proposé) + Or O30 = 120 g, appliqués par vao_maybe_upgrade_v12 (option vao_content_v12) ; favicon VAO fourni par le client (« Favicon VAO.png », rond violet) → assets/img/icons, utilisé si pas d'Icône du site ; formulaire d'information : carte ramenée à 600 px de haut ; VAO_VERSION 2.8.7
+- Suite 16/12 : 3 nouvelles photos « Notre engagement » (accueil/engagement-1..3, 1194x792, ?v=VAO_VERSION) ; section engagement : padding qui suit la déchirure (5,36vw) au-delà de 1920 px CSS (titre/cartes masqués en dézoomant) ; formulaire d'information réduit (min-height 500px, gap 24px) ; VAO_VERSION 2.8.8.

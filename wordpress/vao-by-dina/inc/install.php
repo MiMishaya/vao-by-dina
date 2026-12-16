@@ -792,7 +792,8 @@ add_action( 'admin_init', 'vao_maybe_upgrade_v9', 15 );
 function vao_gamme_texte_v10( $slug ) {
 	$textes = array(
 		'menage'   => '<p><strong>Pour une maison qui respire le propre</strong></p><p>Que ce soit pour la grande lessive du week-end ou le petit coup de propre du soir, nos savons Blanc, Jaune, Marron et Or sont là pour vous simplifier la vie. Ils moussent bien, attrapent la saleté sans effort et s’adaptent à toutes les tâches du foyer.</p>',
-		'savonbar' => '<p><strong>Un doux moment de fraîcheur pour toute la famille.</strong></p><p>Parce que la peau de toute la famille mérite ce qu’il y a de plus doux, nos savons accompagnent vos petits et grands gestes du quotidien. De la toilette toute délicate de bébé au débarbouillage express des grands après une longue journée, profitez d’une mousse onctueuse et d’un parfum frais qui fait du bien.</p>',
+		// Texte corrigé par le client le 16/12/2026 (celui du 11/12 était celui du savon de toilette).
+		'savonbar' => "<strong>Trois références, à chacun son usage</strong>\nParce que chaque foyer a ses préférences, la gamme VAO décline son savoir-faire en trois barres multi-usages pratiques, économiques et ultra-efficaces pour tout nettoyer au quotidien.\n• Vao Citron : grand format, parfum citron intense.\n• Vao Lemon : l’essentiel du quotidien, efficace et frais, au parfum citronné.\n• Vao Line Barre : format rectangulaire pratique, senteur douce pour toute la famille.",
 		// Textes de la maquette « Web 05 Product only » (décembre 2026). Une ligne par paragraphe, « • » = puce :
 		// la mise en forme survit au filtrage des balises par WordPress (voir $vao_gamme_text dans template-gammes.php).
 		'toilette'        => "<strong>Prenez soin de votre peau au quotidien.</strong>\nDécouvrez notre gamme de savons de toilette alliant douceur, fraîcheur et hygiène. Des savons traditionnels aux savons parfumés et antiseptiques, profitez d’une peau propre, douce et agréablement parfumée.",
@@ -872,7 +873,7 @@ function vao_catalogue_v11_liste() {
 			),
 			$menage(
 				'Or',
-				array( array( 'O30', 100, 24 ), array( 'O20', 90, 24 ), array( 'V3', 45, 30 ), array( 'V27', 175, 24 ), array( 'O27', 110, 36 ) )
+				array( array( 'O30', 120, 24 ), array( 'O20', 90, 24 ), array( 'V3', 45, 30 ), array( 'V27', 175, 24 ), array( 'O27', 110, 36 ) )
 			)
 		),
 		'savonbar'        => array(
@@ -998,3 +999,35 @@ function vao_maybe_upgrade_v11() {
 	vao_install_catalogue_v11();
 }
 add_action( 'admin_init', 'vao_maybe_upgrade_v11', 17 );
+
+/**
+ * Retours client du 16/12/2026 sur un site déjà installé : texte du savon barre (si c'est encore celui du 11/12)
+ * et poids du carton Or O30 (120 g et non 100 g, si la fiche n'a pas été modifiée dans l'admin). Une seule fois.
+ */
+function vao_maybe_upgrade_v12() {
+	if ( get_option( 'vao_content_v12' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$term = get_term_by( 'slug', 'savonbar', 'vao_gamme' );
+	if ( $term && false !== strpos( $term->description, 'Un doux moment de fraîcheur pour toute la famille' ) ) {
+		wp_update_term( $term->term_id, 'vao_gamme', array( 'description' => vao_gamme_texte_v10( 'savonbar' ) ) );
+		delete_term_meta( $term->term_id, 'vao_description_mg' );
+	}
+	$o30 = get_posts(
+		array(
+			'post_type'   => 'vao_produit',
+			'post_status' => 'any',
+			'numberposts' => -1,
+			'lang'        => '',
+			'meta_key'    => '_vao_theme_img',
+			'meta_value'  => 'catalogue/or-o30.png',
+		)
+	);
+	foreach ( $o30 as $post ) {
+		if ( '100g / unité' === get_post_meta( $post->ID, '_vao_poids', true ) ) {
+			update_post_meta( $post->ID, '_vao_poids', '120g / unité' );
+		}
+	}
+	update_option( 'vao_content_v12', VAO_VERSION );
+}
+add_action( 'admin_init', 'vao_maybe_upgrade_v12', 18 );

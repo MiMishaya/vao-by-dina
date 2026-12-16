@@ -189,7 +189,8 @@ $vao_reviews      = vao_items( 'vao_avis' );
 				<?php // Photos en cascade (maquette client du 04/12) ; rotation et ordre : home.js ; agrandissement : galerie de ui.js. ?>
 				<div class="engagement-photos" data-photo-stack>
 					<?php for ( $vao_n = 1; $vao_n <= 3; $vao_n++ ) : ?>
-						<?php $vao_src = vao_img( 'accueil/engagement-' . $vao_n . '.jpg' ); ?>
+						<?php // Photos remplacées sous le même nom (16/12) : le paramètre de version évite l'ancienne en cache. ?>
+						<?php $vao_src = add_query_arg( 'v', VAO_VERSION, vao_img( 'accueil/engagement-' . $vao_n . '.jpg' ) ); ?>
 						<a class="engagement-photo engagement-photo-<?php echo (int) $vao_n; ?>" href="<?php echo esc_url( $vao_src ); ?>" data-lightbox="engagement">
 							<img src="<?php echo esc_url( $vao_src ); ?>" alt="<?php echo esc_attr( vao_t( 'Notre engagement' ) . ' – ' . sprintf( vao_t( 'Photo %d' ), $vao_n ) ); ?>" width="796" height="528" loading="lazy">
 						</a>

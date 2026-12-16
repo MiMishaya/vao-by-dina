@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'VAO_VERSION', '2.8.6' );
+define( 'VAO_VERSION', '2.8.8' );
 
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/i18n.php';
@@ -95,6 +95,30 @@ function vao_preload_font() {
 	);
 }
 add_action( 'wp_head', 'vao_preload_font', 1 );
+
+/**
+ * Favicon VAO tant qu'aucune « Icône du site » n'est choisie dans Personnaliser > Identité du site
+ * (sans elle, WordPress affichait son propre logo dans l'onglet — retour client du 16/12/2026).
+ */
+function vao_favicon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$dir = get_template_directory_uri() . '/assets/img/icons/';
+	printf( '<link rel="icon" href="%s" sizes="32x32">' . "\n", esc_url( $dir . 'favicon-32.png' ) );
+	printf( '<link rel="icon" href="%s" sizes="512x512">' . "\n", esc_url( $dir . 'favicon-512.png' ) );
+	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $dir . 'apple-touch-icon.png' ) );
+}
+add_action( 'wp_head', 'vao_favicon', 2 );
+
+// Adresse /favicon.ico demandée directement par le navigateur : WordPress y renvoie son logo par défaut.
+function vao_favicon_ico() {
+	if ( ! has_site_icon() ) {
+		wp_safe_redirect( get_template_directory_uri() . '/assets/img/icons/favicon-32.png' );
+		exit;
+	}
+}
+add_action( 'do_faviconico', 'vao_favicon_ico' );
 
 /*
  * Émojis WordPress : script et styles chargés sur chaque page, inutiles ici
