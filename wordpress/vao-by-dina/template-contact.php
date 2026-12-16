@@ -207,61 +207,33 @@ $vao_arrow  = array(
 						<?php vao_form_fields( 'information' ); ?>
 						<?php vao_form_notice( 'information' ); ?>
 
+						<?php // Formulaire simplifié (retours client du 11/12/2026) : obligatoires = téléphone et e-mail, vérifiés aussi dans inc/forms.php. ?>
 						<fieldset class="contact-section">
-							<legend class="contact-legend"><?php vao_e( '1. Informations sur le demandeur' ); ?></legend>
+							<legend class="contact-legend"><?php vao_e( '1. Vos coordonnées' ); ?></legend>
 							<?php
-							$vao_field( 'i-date', 'Date de la demande :', 'Date de la demande', array( 'type' => 'date', 'value' => wp_date( 'Y-m-d' ) ) );
-							$vao_field( 'i-societe', 'Nom de la société / Client :', 'Nom de la société / Client', array( 'autocomplete' => 'organization' ) );
-							$vao_field( 'i-contact', 'Nom & Prénom du contact :', 'Nom & Prénom du contact', array( 'required' => true, 'autocomplete' => 'name' ) );
-							$vao_field( 'i-telephone', 'Téléphone :', 'Téléphone', array( 'type' => 'tel', 'autocomplete' => 'tel' ) );
-							$vao_field( 'i-email', 'Adresse E-mail :', 'E-mail', array( 'type' => 'email', 'required' => true, 'autocomplete' => 'email' ) );
-							$vao_field( 'i-type', 'Type de client :', 'Type de client' );
+							$vao_field( 'i-nom', 'Nom :', 'Nom', array( 'autocomplete' => 'name' ) );
+							$vao_field( 'i-telephone', 'Téléphone ou WhatsApp * :', 'Téléphone ou WhatsApp', array( 'type' => 'tel', 'required' => true, 'autocomplete' => 'tel' ) );
+							$vao_field( 'i-email', 'Adresse e-mail * :', 'E-mail', array( 'type' => 'email', 'required' => true, 'autocomplete' => 'email' ) );
 							?>
-						</fieldset>
-
-						<fieldset class="contact-section">
-							<legend class="contact-legend"><?php vao_e( '2. Spécifications du produit recherché' ); ?></legend>
 							<div class="contact-row">
-								<label class="contact-label" for="i-categorie"><?php vao_e( 'Catégorie' ); ?></label>
-								<select class="contact-input" id="i-categorie" name="vao[Catégorie]">
+								<label class="contact-label" for="i-profil"><?php vao_e( 'Vous êtes :' ); ?></label>
+								<select class="contact-input" id="i-profil" name="vao[Vous êtes]">
 									<option value=""><?php vao_e( 'Sélectionner…' ); ?></option>
-									<?php foreach ( vao_gammes( false ) as $vao_gamme ) : ?>
-										<option value="<?php echo esc_attr( $vao_gamme->name ); ?>"><?php vao_e( $vao_gamme->name ); ?></option>
+									<?php foreach ( array( 'Épicerie / Commerce de détail', 'Distributeur / Grossiste', 'Particulier', 'Entreprise / Institution' ) as $vao_profil ) : ?>
+										<option value="<?php echo esc_attr( $vao_profil ); ?>"><?php vao_e( $vao_profil ); ?></option>
 									<?php endforeach; ?>
 								</select>
 							</div>
-							<?php
-							$vao_field( 'i-gamme', 'Gamme / Type Format / Parfum', 'Gamme / Type Format / Parfum' );
-							$vao_field( 'i-quantite', 'Quantité souhaitée', 'Quantité souhaitée' );
-							$vao_field( 'i-usage', 'Usage prévu', 'Usage prévu' );
-							$vao_field( 'i-commentaires', 'Commentaires', 'Commentaires', array( 'type' => 'textarea', 'rows' => 2 ) );
-							?>
 						</fieldset>
 
 						<fieldset class="contact-section">
-							<legend class="contact-legend"><?php vao_e( '3. Informations souhaitées' ); ?></legend>
-							<?php
-							$vao_checks(
-								'Informations souhaitées',
-								array(
-									'Grille tarifaire dégressive',
-									'Fiche Technique / Compositions (MSDS)',
-									'Conditions de livraison & Délais',
-									'Échantillons de démonstration',
-									'Possibilité de personnalisation',
-									'Certifications & Normes de qualité',
-								),
-								'contact-checks--grid'
-							);
-							?>
-						</fieldset>
-
-						<div class="contact-section">
+							<legend class="contact-legend"><?php vao_e( '2. Votre besoin' ); ?></legend>
+							<?php $vao_field( 'i-produits', 'Produit(s) recherché(s) :', 'Produit(s) recherché(s)' ); ?>
 							<div class="contact-row">
-								<label class="contact-legend contact-label" for="i-message"><?php vao_e( '4. Message complémentaire' ); ?></label>
-								<textarea class="contact-input contact-input--tall" id="i-message" name="vao[Message]" rows="4"></textarea>
+								<label class="contact-label" for="i-message"><?php vao_e( 'Votre demande / Message :' ); ?></label>
+								<textarea class="contact-input contact-input--tall" id="i-message" name="vao[Message]" rows="5" placeholder="<?php echo esc_attr( vao_t( 'Précisez les formats, les quantités souhaitées, une demande de tarifs ou d’échantillons…' ) ); ?>"></textarea>
 							</div>
-						</div>
+						</fieldset>
 
 						<button type="submit" class="contact-submit"><?php vao_e( 'Envoyer' ); ?></button>
 					</form>

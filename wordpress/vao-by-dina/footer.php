@@ -72,11 +72,13 @@ $vao_wa       = $vao_phone ? vao_whatsapp_link( $vao_phone ) : '';
 					<input type="tel" name="vao[Téléphone]" placeholder="<?php echo esc_attr( vao_t( 'Téléphone' ) ); ?>" aria-label="<?php echo esc_attr( vao_t( 'Téléphone' ) ); ?>" autocomplete="tel">
 					<button type="submit" class="footer-submit"><?php vao_e( "S'abonner" ); ?></button>
 				</div>
-				<label class="footer-consent">
-					<input type="checkbox" name="vao[Consentement]" value="Oui" required>
-					<span><?php vao_e( "J'accepte la politique de confidentialité" ); ?></span>
-				</label>
+				<?php // Case « J'accepte la politique de confidentialité » retirée (décision du 15/12/2026 : pas de pages légales). ?>
 			</form>
+		</div>
+
+		<?php // Label « Malagasy Ny Antsika » (SIM) demandé par le client le 11/12/2026 : badge rond à droite. ?>
+		<div class="footer-sim">
+			<img src="<?php echo esc_url( vao_img( 'logos/logo-sim.png' ) ); ?>" alt="<?php echo esc_attr( vao_t( 'Label Malagasy Ny Antsika' ) ); ?>" width="240" height="240" loading="lazy" decoding="async">
 		</div>
 	</div>
 

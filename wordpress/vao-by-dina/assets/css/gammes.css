@@ -46,196 +46,236 @@
 /* Le détergent en barre suit le texte du détergent en poudre après une ligne vide, comme sur la maquette. */
 .gamme-text + .gamme-text--sub { margin-top: -1.3rem; padding-top: 1.7em; }
 
-/* ============== RANGÉES DE PRODUITS ============== */
-.prod-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 2.6rem;
-  margin-bottom: 1.3rem;
-}
-.prod-grid {
-  flex: 1;
-  min-width: 0;
-  max-width: 1137px;
+/* ============== BLOCS DE PRODUITS (maquette « Web 05 Product only », décembre 2026) ============== */
+/* Couleur du bloc : libellé, nom de la vedette et noms des petites cartes. Savon de ménage = couleur du savon. */
+.gblock { --g-color: #1f4fa8; margin-bottom: 1.4rem; }
+.gblock--menage-marron { --g-color: #8a4b22; }
+.gblock--menage-jaune { --g-color: #e8a200; }
+.gblock--menage-blanc { --g-color: #2f6fd6; }
+.gblock--menage-or { --g-color: #e5332a; }
+
+.gblock-summary {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: 0.9rem;
 }
 
+/* Vedette */
+.gfeat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1rem 1.3rem 1.1rem;
+  background: #f3f3f3;
+  border-radius: 10px;
+}
+.gfeat-label {
+  font-family: var(--vao-font-title);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: var(--g-color);
+}
+.gfeat-thumb {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  padding: 0.6rem 0;
+}
+.gfeat-thumb img { width: auto; max-width: 100%; max-height: 300px; height: auto; object-fit: contain; }
+/* Packshots sur fond blanc : le blanc prend le gris de la carte (sinon un rectangle blanc se voit). */
+.gfeat-thumb img, .gcard-thumb img { mix-blend-mode: multiply; }
+.gfeat-info { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.8rem; }
+.gfeat-name {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--vao-font-title);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 2.4vw, 2.3rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--g-color);
+  overflow-wrap: anywhere;
+}
+.gfeat-brand, .gcard-brand {
+  display: block;
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #6b6b6b;
+}
+.gfeat-meta {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--g-color);
+}
+.gfeat-meta strong { font-weight: 700; }
+
+/* Petites cartes : 3 colonnes × 2 rangées, la 6e case est la carte « Voir tout ». */
+.gmini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.gall-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.gcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0.7rem 0.7rem 0.8rem;
+  background: #f3f3f3;
+  border-radius: 10px;
+  text-align: center;
+}
+.gcard-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.45rem;
+  position: relative;
+}
+/* Image calée dans la vignette 4/3 : un max-height en % n'y était pas toujours résolu, les sachets
+   hauts (détergents) débordaient et décalaient les noms d'une carte à l'autre. */
+.gcard-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* Texte calé en bas : un nom sans ligne de marque (VAO Lemon) reste aligné sur ses voisins. */
+.gcard-name {
+  margin: auto 0 0;
+  font-family: var(--vao-font-title);
+  font-weight: 900;
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--g-color);
+  overflow-wrap: anywhere;
+}
+.gcard-brand { font-size: 0.62em; margin-bottom: 0.1em; }
+.gcard-meta { margin: 0.25rem 0 0; font-size: 11.5px; color: #777; }
+
+/* Produit sans image : emplacement neutre en attendant le packshot. */
+.gthumb-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70%;
+  aspect-ratio: 4 / 3;
+  border: 2px dashed #d6d6d6;
+  border-radius: 8px;
+  font-family: var(--vao-font-title);
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: #cfcfcf;
+}
+
+/* Carte « N références – Voir tout » : effet verre dépoli de la maquette (retour client) — taches de couleur
+   floues (orange en haut à droite, bleu en bas à gauche) qui débordent un peu, sous une plaque lavande
+   translucide à liseré blanc. */
+.gmore {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 1rem 0.6rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+.gmore::before,
+.gmore::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.gmore::before {
+  inset: -8px;
+  background:
+    radial-gradient(circle at 82% 14%, rgba(255, 145, 60, 0.95), transparent 26%),
+    radial-gradient(circle at 18% 84%, rgba(50, 60, 235, 0.95), transparent 34%),
+    radial-gradient(circle at 38% 60%, rgba(130, 70, 225, 0.9), transparent 50%),
+    radial-gradient(circle at 72% 72%, rgba(210, 110, 215, 0.55), transparent 38%),
+    linear-gradient(160deg, #c9b6f3, #a98ae6);
+  filter: blur(16px);
+}
+.gmore::after {
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(160deg, rgba(214, 200, 250, 0.42), rgba(175, 150, 236, 0.32));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.12), 0 8px 24px rgba(110, 60, 200, 0.18);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.gmore:hover { transform: translateY(-3px); }
+.gmore:focus-visible { outline: 3px solid var(--vao-orange); outline-offset: 4px; }
+.gmore-num { font-family: var(--vao-font-title); font-weight: 900; font-size: clamp(2.4rem, 4vw, 3.6rem); line-height: 1; text-shadow: 0 2px 10px rgba(80, 40, 170, 0.25); }
+.gmore-ref { font-size: 13px; font-weight: 700; text-shadow: 0 1px 6px rgba(80, 40, 170, 0.25); }
+.gmore-label { margin-top: 0.15rem; font-size: 12px; text-shadow: 0 1px 6px rgba(80, 40, 170, 0.25); }
+.gmore-link { margin-top: 0.7rem; font-size: 13px; font-weight: 700; color: #3a1d7a; }
+
+/* Grille complète (« Voir tout ») */
+.gblock.is-open .gblock-summary { display: none; }
+.gblock-all-title {
+  margin-bottom: 0.8rem;
+  font-family: var(--vao-font-title);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--g-color);
+}
+.gblock-all-title span { font-size: 0.8em; font-weight: 600; color: #6b6b6b; }
+.gless-wrap { display: flex; justify-content: center; padding: 0.9rem 0 0.4rem; }
+.gless {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.45rem 1.3rem;
+  background: #fff;
+  border: 2px solid var(--vao-violet);
+  border-radius: 999px;
+  color: var(--vao-violet);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.gless span { font-size: 22px; line-height: 1; }
+.gless:hover, .gless:focus-visible { background: var(--vao-violet); color: #fff; }
+
 /* Produit trouvé par la recherche (gammes.js) : halo bref pour le repérer dans la grille. */
-.prod-card.is-found { animation: prodFound 2.4s ease-out; }
+.gcard.is-found { animation: prodFound 2.4s ease-out; }
 @keyframes prodFound {
   0%, 40% { box-shadow: 0 0 0 4px var(--vao-orange), 0 10px 26px rgba(0, 0, 0, 0.18); }
   100% { box-shadow: 0 0 0 4px transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .prod-card.is-found { animation: none; outline: 4px solid var(--vao-orange); }
+  .gcard.is-found { animation: none; outline: 4px solid var(--vao-orange); }
+  .gmore { transition: none; }
 }
-
-.prod-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 368px;
-  padding: 1rem 1rem 1.15rem;
-  background: #f6f6f6;
-  border: 1px solid #ededed;
-  border-radius: 8px;
-}
-.prod-thumb {
-  flex: 1;
-  min-height: 250px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 0.6rem;
-}
-.prod-thumb img { max-height: 250px; width: auto; max-width: 100%; height: auto; object-fit: contain; }
-
-.prod-info {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.8rem;
-}
-.prod-name {
-  min-width: 0;
-  font-family: var(--vao-font-title);
-  font-weight: 800;
-  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
-  line-height: 1;
-  color: #5a2596;
-  overflow-wrap: anywhere;
-}
-.prod-logo { display: block; height: 46px; width: auto; max-width: 160px; object-fit: contain; object-position: left bottom; }
-.prod-meta {
-  --meta-color: #5a2596;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  text-align: right;
-  font-size: 12.5px;
-  line-height: 1.35;
-  color: var(--meta-color);
-}
-.prod-meta strong { font-weight: 700; }
-/* Poids et conditionnement : une nuance violet / orange par marque (palette réduite, retour client). */
-.prod-card--vao-citron .prod-meta { --meta-color: #f39200; }
-.prod-card--vao-lemon .prod-meta { --meta-color: #d67f00; }
-.prod-card--vao-line .prod-meta { --meta-color: #5a2596; }
-.prod-card--vao-hotel .prod-meta { --meta-color: #9a5bdc; }
-.prod-card--vao-magic .prod-meta { --meta-color: #7b35c1; }
-.gamme--detergent .prod-card--vao-line .prod-meta strong { font-weight: 400; }
-
-/* ============== SAVON DE MÉNAGE : UNE RANGÉE PAR COULEUR ============== */
-.gamme-color + .gamme-color { margin-top: 1.8rem; }
-.gamme-color-title {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.8rem;
-  font-family: var(--vao-font-title);
-  font-weight: 800;
-  font-size: 1.2rem;
-  line-height: 1.2;
-  color: var(--gamme-color);
-}
-/* Pastille = couleur réelle du savon (pas la palette du site), bordure pour que le blanc reste visible. */
-.gamme-color-dot {
-  flex-shrink: 0;
-  width: 22px; height: 22px;
-  border-radius: 50%;
-  background: var(--swatch, #ccc);
-  border: 2px solid rgba(0, 0, 0, 0.15);
-}
-.gamme-color-count { font-size: 0.8em; font-weight: 600; color: #6b6b6b; }
-.gamme-color--blanc { --swatch: #ffffff; }
-.gamme-color--mavo, .gamme-color--jaune { --swatch: #f2c230; }
-.gamme-color--marron { --swatch: #7a4a26; }
-.gamme-color--or { --swatch: linear-gradient(135deg, #f6d77a, #c99a2e); }
-.gamme-color--rouge { --swatch: #c62828; }
-.gamme-color--rose { --swatch: #e57fa8; }
-.gamme-color--vert { --swatch: #3a9b4b; }
-.gamme-color--bleu { --swatch: #2e6fd1; }
-.gamme-color--noir { --swatch: #222222; }
-.gamme-color--autres { --swatch: linear-gradient(135deg, #7b35c1, #f39200); }
-
-/* ============== CROIX « + » ============== */
-.row-plus {
-  flex: 0 0 44px;
-  width: 44px; height: 44px;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 0.6rem;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 50%;
-  color: var(--plus-color);
-  font-family: var(--vao-font-title);
-  font-size: 60px;
-  font-weight: 900;
-  line-height: 1;
-  cursor: pointer;
-  transition: transform 0.25s ease;
-}
-.row-plus span { display: block; margin-top: -0.12em; }
-button.row-plus:hover { transform: scale(1.12); }
-.row-plus:focus-visible { outline: 2px solid var(--plus-color); outline-offset: 2px; }
-.row-plus[aria-expanded="true"] { transform: rotate(45deg); }
-.row-plus-spacer { flex: 0 0 44px; }
-
-/* Repli animé sans hauteur maximale arbitraire : la hauteur suit le contenu (grille 0fr → 1fr). */
-.extra-rows {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
-}
-.extra-rows-inner { min-height: 0; overflow: hidden; }
-.extra-rows.open {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  transition: grid-template-rows 0.35s ease, visibility 0s;
-}
-
-/* Bouton « Replier » en bas de la zone dépliée. */
-.row-less-wrap { display: flex; justify-content: center; padding: 0.4rem 0 1rem; }
-.row-less {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.45rem 1.3rem;
-  background: #fff;
-  border: 2px solid var(--plus-color, var(--vao-violet));
-  border-radius: 999px;
-  color: var(--plus-color, var(--vao-violet));
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-.row-less span { font-size: 22px; line-height: 1; }
-.row-less:hover, .row-less:focus-visible { background: var(--plus-color, var(--vao-violet)); color: #fff; }
-.row-less:focus-visible { outline: 2px solid var(--plus-color, var(--vao-violet)); outline-offset: 2px; }
 
 /* Logos grisés en bas de page */
 .gammes-page + .brand-strip { margin-bottom: 1rem; }
 
-@media (prefers-reduced-motion: reduce) {
-  .extra-rows, .extra-rows.open, .row-plus { transition: none; }
-}
-
-@media (max-width: 1100px) {
-  .prod-row { gap: 1rem; }
-  .prod-card { min-height: 0; }
-  .prod-thumb { min-height: 200px; }
-  .prod-thumb img { max-height: 200px; }
-  .prod-logo { height: 38px; }
-  .prod-meta { font-size: 11.5px; }
-}
-
-@media (max-width: 900px) {
-  .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+/* Tablette : vedette au-dessus, petites cartes en dessous. */
+@media (max-width: 1023px) {
+  .gblock-summary { grid-template-columns: minmax(0, 1fr); }
+  .gfeat-thumb { min-height: 200px; }
+  .gfeat-thumb img { max-height: 240px; }
+  .gall-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
@@ -243,20 +283,16 @@ button.row-plus:hover { transform: scale(1.12); }
   .gamme { margin-bottom: 2rem; }
   .gamme-text { font-size: 14px; line-height: 1.6; }
   .gamme-text ul { padding-left: 1.3rem; }
-  .prod-row { flex-direction: column; align-items: stretch; gap: 0.4rem; }
-  .prod-grid { grid-template-columns: minmax(0, 1fr); }
-  .prod-thumb { min-height: 180px; }
-  .prod-thumb img { max-height: 190px; }
-  .prod-name { font-size: 1.9rem; }
-  .gamme-color-title { font-size: 1.05rem; }
-  .gamme-color + .gamme-color { margin-top: 1.4rem; }
-  .row-plus { align-self: center; margin-bottom: 0; }
-  .row-plus-spacer { display: none; }
+  .gmini-grid, .gall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .gfeat { padding: 0.9rem 1rem 1rem; }
+  .gfeat-thumb { min-height: 170px; }
+  .gfeat-thumb img { max-height: 200px; }
+  .gfeat-name { font-size: 1.7rem; }
+  .gcard { padding: 0.55rem 0.5rem 0.7rem; }
 }
 
 /* Ordinateur : textes réduits d'environ 10-15 % (retour client : tailles jugées trop grandes). */
 @media (min-width: 1024px) {
   .gamme-title { font-size: clamp(1.4rem, 1.9vw, 1.7rem); }
   .gamme-text { font-size: 14px; }
-  .prod-name { font-size: clamp(1.5rem, 2.2vw, 2rem); }
 }

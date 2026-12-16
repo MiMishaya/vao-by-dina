@@ -2,10 +2,10 @@
 /**
  * Template Name: Qui sommes-nous
  *
- * Présentation de SDOI : chiffres clés, distributeurs, gage de qualité, valeurs,
+ * Présentation de SDOI : chiffres clés, gage de qualité, valeurs,
  * témoignages des collaborateurs, actions RSE, marques et visuels.
  * Images : Apparence > Personnaliser > Thème VAO > Page Qui sommes-nous.
- * Distributeurs, collaborateurs et actions RSE : menus du même nom dans l'admin.
+ * Collaborateurs et actions RSE : menus du même nom dans l'admin.
  * Textes : inc/strings/apropos.php (traduction malagasy dans Langues > Traductions des chaînes).
  */
 
@@ -30,61 +30,11 @@ $vao_icon = function ( $name, $class = '' ) use ( $vao_icons ) {
 	);
 };
 
-/*
- * Distributeurs : les villes sont empilées dans des colonnes d'au plus $vao_max_lines lignes
- * (titre et espacement compris), comme sur la maquette ; une ville trop longue continue
- * dans la colonne suivante.
- */
-$vao_max_lines = 16;
-$vao_columns   = array();
-$vao_column    = array();
-$vao_used      = 0;
-foreach ( vao_items( 'vao_distributeur' ) as $vao_ville ) {
-	$vao_points = array();
-	foreach ( preg_split( '/\r\n|\r|\n/', (string) get_post_meta( $vao_ville->ID, '_vao_points', true ) ) as $vao_line ) {
-		// Les tirets sont ajoutés à l'affichage : on retire ceux saisis dans l'admin.
-		$vao_line = trim( preg_replace( '/^[\s\-–•]+/u', '', $vao_line ) );
-		if ( '' !== $vao_line ) {
-			$vao_points[] = $vao_line;
-		}
-	}
-	$vao_chunks = $vao_points ? array_chunk( $vao_points, $vao_max_lines - 2 ) : array( array() );
-	foreach ( $vao_chunks as $vao_k => $vao_chunk ) {
-		$vao_need = count( $vao_chunk ) + 2;
-		if ( $vao_column && $vao_used + $vao_need > $vao_max_lines ) {
-			$vao_columns[] = $vao_column;
-			$vao_column    = array();
-			$vao_used      = 0;
-		}
-		$vao_column[] = array(
-			'title'  => vao_post_title( $vao_ville ),
-			'points' => $vao_chunk,
-			'cont'   => $vao_k > 0,
-		);
-		$vao_used    += $vao_need;
-	}
-}
-if ( $vao_column ) {
-	$vao_columns[] = $vao_column;
-}
-$vao_column_colors = array( 'violet', 'violet-light', 'orange' );
-
-/*
- * Références produits (panneau « + 60 ») : liste du catalogue, distincte des fiches « Produits »
- * de la page Nos marques (qui regroupent plusieurs formats). Codes produit : non traduits.
- */
-$vao_references = array(
-	'B30 - Bonjour', 'O20', 'O20 OR', 'O20+', 'O27', 'O30 OR', 'SM180', 'U1', 'U6', 'U20', 'U20+', 'U27', 'U30', 'U30+',
-	'U80+', 'UM20', 'UP3', 'UP3 MAVO', 'UP3+', 'UPBarre', 'UP20+', 'UP20+', 'UR20', 'UR20 MAVO', 'V1', 'V3', 'V3 MAVO', 'V3 OR',
-	'V3+', 'V6+', 'V20', 'V26', 'V27', 'V27 MAVO', 'V27 OR', 'V30', 'V30+', 'Antiseptique Blanc', 'Antiseptique Noir', 'Antiseptique Vert', 'VAO Bébé 70g', 'VAO Hôtel 20g',
-	'VAO Lemon 800g', 'VAO Lemon 1kg', 'VAOLUX Camavel', 'VAOLUX Citron Vert', 'VAOLUX Rose', 'VAOMAGIC 120g', 'VAOMAGIC 220g', 'Vao Citron 250g', 'Vao Citron 500g', 'Vao Citron 1kg', 'Vao Line 125g', 'Vao Line 30g Exotique', 'Vao Line 30g Florale', 'Vao Line 30g Lavande',
-	'Vao Line 30g Lemon', 'Vao Line 30g Original', 'Vao Line 500g', 'Vao Line 800g', 'Z29+', 'Z-27', 'Z-27 MAVO', 'Z-20 MAVO', 'Z30 Marron', 'Z30+', 'Z30 Mavo',
-);
-
+// Listes des distributeurs et des références retirées (retours client du 11/12/2026) : les chiffres restent, sans panneau à déplier.
 $vao_chiffres = array(
 	// array( icône, largeur, hauteur, chiffre, libellé, id du panneau déplié au clic ).
-	array( 'chiffre-truck.png', 200, 104, '+&nbsp;100', 'Distributeurs nationaux', $vao_columns ? 'distributeurs' : '' ),
-	array( 'chiffre-boxes.png', 130, 151, '+&nbsp;60', 'Références de produits', 'references' ),
+	array( 'chiffre-truck.png', 200, 104, '+&nbsp;100', 'Distributeurs nationaux', '' ),
+	array( 'chiffre-boxes.png', 130, 151, '+&nbsp;60', 'Références de produits', '' ),
 	array( 'chiffre-shop.png', 130, 102, '+&nbsp;3&nbsp;000', 'Épiceries partenaires', '' ),
 );
 
@@ -168,51 +118,6 @@ $vao_rse_actions = vao_items( 'vao_rse' );
 			<?php endforeach; ?>
 		</div>
 	</section>
-
-	<!-- RÉFÉRENCES DE PRODUITS (dépliées par « + 60 », assets/js/apropos.js) -->
-	<section class="qsn-panel qsn-refs" id="references" aria-labelledby="qsn-refs-titre" hidden>
-		<h2 class="visually-hidden" id="qsn-refs-titre"><?php vao_e( 'Liste des références de produits' ); ?></h2>
-		<?php // Pleine largeur (demande client) : le nombre de colonnes suit la largeur de l'écran. ?>
-		<div class="qsn-refs-inner">
-			<ul class="qsn-refs-list">
-				<?php foreach ( $vao_references as $vao_ref ) : ?>
-					<li><?php echo esc_html( $vao_ref ); ?></li>
-				<?php endforeach; ?>
-			</ul>
-			<a class="qsn-refs-all" href="<?php echo esc_url( vao_gamme_url() ); ?>"><?php vao_e( 'Tout voir…' ); ?></a>
-		</div>
-	</section>
-
-	<?php if ( $vao_columns ) : ?>
-		<!-- LISTE DES DISTRIBUTEURS (dépliée par « + 100 », assets/js/apropos.js) -->
-		<section class="qsn-panel qsn-distrib" id="distributeurs" aria-labelledby="qsn-distrib-titre" hidden>
-			<h2 class="visually-hidden" id="qsn-distrib-titre"><?php vao_e( 'Liste des distributeurs' ); ?></h2>
-			<div class="vao-carousel" data-carousel>
-				<div class="vao-carousel-track">
-					<?php foreach ( $vao_columns as $vao_i => $vao_col ) : ?>
-						<div class="qsn-distrib-col c-<?php echo esc_attr( $vao_column_colors[ $vao_i % count( $vao_column_colors ) ] ); ?>">
-							<?php foreach ( $vao_col as $vao_city ) : ?>
-								<div class="qsn-ville">
-									<?php if ( $vao_city['cont'] ) : ?>
-										<div class="qsn-ville-title" aria-hidden="true">&nbsp;</div>
-									<?php else : ?>
-										<h3 class="qsn-ville-title"><?php echo esc_html( $vao_city['title'] ); ?></h3>
-									<?php endif; ?>
-									<?php if ( $vao_city['points'] ) : ?>
-										<ul>
-											<?php foreach ( $vao_city['points'] as $vao_point ) : ?>
-												<li><?php echo esc_html( $vao_point ); ?></li>
-											<?php endforeach; ?>
-										</ul>
-									<?php endif; ?>
-								</div>
-							<?php endforeach; ?>
-						</div>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-	<?php endif; ?>
 
 	<!-- NOTRE GAGE DE QUALITÉ -->
 	<section class="qsn-qualite" id="qualite">

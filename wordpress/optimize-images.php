@@ -25,6 +25,7 @@ $limits = array(
 	'temoignage'        => 800,  // cartes témoignages
 	'savon'             => 600,  // vignettes produits
 	'produits'          => 600,  // vignettes produits du catalogue complet (décembre 2026)
+	'catalogue'         => 900,  // packshots de la maquette produits (décembre 2026), vedette affichée jusqu'à ~450 px
 	'logos'             => 800,  // logos de l'en-tête et du pied de page (affichés < 400 px)
 	'avis'              => 900,  // captures des avis consommateurs
 	'bg'                => 1920, // fonds de page

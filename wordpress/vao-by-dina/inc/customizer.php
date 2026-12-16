@@ -73,12 +73,12 @@ function vao_customizer_base_fields() {
 			'catalogue_url'         => array( 'vao_general', 'Catalogue PDF (lien du bouton « Catalogue », vide = masqué)', 'url', vao_img( 'docs/catalogue-2026.pdf' ) ),
 
 			// Contacts de l'équipe (accueil).
-			'marketing_tel'         => array( 'vao_contacts', 'Service Marketing - téléphone', 'text', '+261 32 11 226 62' ),
-			'marketing_email'       => array( 'vao_contacts', 'Service Marketing - e-mail', 'text', 'marketing@vao.mg' ),
-			'commercial_tel'        => array( 'vao_contacts', 'Service Commercial - téléphone', 'text', '+261 32 11 224 93' ),
-			'commercial_email'      => array( 'vao_contacts', 'Service Commercial - e-mail', 'text', 'ventedirecte@vao.mg' ),
-			'grandcompte_tel'       => array( 'vao_contacts', 'Service Grand Compte - téléphone', 'text', '+261 32 11 226 92' ),
-			'grandcompte_email'     => array( 'vao_contacts', 'Service Grand Compte - e-mail', 'text', 'grandcompte@vao.mg' ),
+			'marketing_tel'         => array( 'vao_contacts', 'Marketing et Publicités - téléphone', 'text', '+261 32 11 226 62' ),
+			'marketing_email'       => array( 'vao_contacts', 'Marketing et Publicités - e-mail', 'text', 'marketing@vao.mg' ),
+			'commercial_tel'        => array( 'vao_contacts', 'Vente directe et Épiceries - téléphone', 'text', '+261 32 11 224 93' ),
+			'commercial_email'      => array( 'vao_contacts', 'Vente directe et Épiceries - e-mail', 'text', 'ventedirecte@vao.mg' ),
+			'grandcompte_tel'       => array( 'vao_contacts', 'Partenaire et Distributeurs - téléphone', 'text', '+261 32 11 226 92' ),
+			'grandcompte_email'     => array( 'vao_contacts', 'Partenaire et Distributeurs - e-mail', 'text', 'grandcompte@vao.mg' ),
 
 			// Page d'accueil.
 			'about_surtitre'        => array( 'vao_accueil', 'SDOI - surtitre', 'text', 'Une identité ancrée' ),

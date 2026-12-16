@@ -17,9 +17,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 function vao_forms() {
 	return array(
 		'distributeur' => array( 'Devenir distributeur', 'nous-contacter', 'distributeur', 'grandcompte@vao.mg, contact@vao.mg, direction@vao.mg', array( 'Nom complet ou Raison sociale', 'E-mail', 'Téléphone' ) ),
-		'information'  => array( "Demande d'informations", 'nous-contacter', 'information', 'contact@vao.mg', array( 'Nom & Prénom du contact', 'E-mail' ) ),
+		'information'  => array( "Demande d'informations", 'nous-contacter', 'information', 'contact@vao.mg', array( 'Téléphone ou WhatsApp', 'E-mail' ) ),
 		'candidature'  => array( 'Candidature', 'nous-contacter', 'candidature', 'rh@vao.mg, contact@vao.mg, direction@vao.mg', array( 'Nom', 'Prénoms', 'E-mail', 'Téléphone' ) ),
-		'newsletter'   => array( 'Inscription à la newsletter', '', 'newsletter', 'contact@vao.mg', array( 'Nom', 'E-mail', 'Consentement' ) ),
+		'newsletter'   => array( 'Inscription à la newsletter', '', 'newsletter', 'contact@vao.mg', array( 'Nom', 'E-mail' ) ),
 	);
 }
 

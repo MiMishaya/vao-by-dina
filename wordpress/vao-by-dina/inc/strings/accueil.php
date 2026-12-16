@@ -44,8 +44,8 @@ return array(
 		'Découvrir plus'                                                  => 'Ny vokatra rehetra',
 		"Contactez l'équipe"                                              => 'Mifandraisa amin’ny ekipa',
 		'Notre équipe est à votre disposition pour répondre à vos questions et vous accompagner dans vos démarches. Retrouvez ci-dessous les coordonnées de chaque responsable.' => 'Vonona ny ekipanay hamaly ny fanontanianao sy hanampy anao amin’ny dingana ataonao. Jereo eto ambany ny fifandraisana amin’ny tompon’andraikitra tsirairay.',
-		'Service Marketing'                                               => 'Sampana Marketing',
-		'Service Commercial'                                              => 'Sampana Varotra',
-		'Service Grand Compte'                                            => 'Sampana Mpanjifa Lehibe',
+		'Marketing et Publicités'                                         => 'Marketing sy Dokambarotra',
+		'Vente directe et Épiceries'                                      => 'Varotra mivantana sy Fivarotana',
+		'Partenaire et Distributeurs'                                     => 'Mpiara-miasa sy Mpaninjara',
 	),
 );

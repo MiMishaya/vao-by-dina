@@ -274,3 +274,34 @@
 - Qui sommes-nous : textes valeurs et gages justifiés, dernière ligne centrée
 - MG à valider client : « Replier » = Akatony, couleurs Fotsy / Mavo / Mena / Maitso / Manga / Mainty ; VAO_MG_REVISION client-2026-12-04
 - Vérifié uniquement en aperçu Chrome headless (≥500 px) ; cache navigateur/serveur a masqué plusieurs changements en preprod → toujours envoyer functions.php (version)
+
+## 2026-12-15 — Retours client du 11/12 (RETOURS_SITEWEB_11122026.pdf), points prêts
+- Supplément accepté par le client : 500 000 Ar pour la nouvelle rubrique « Nos gammes de produits » (pt 2) ; ce retour = dernière série de corrections du contrat initial
+- Pt 3 / 4 : textes Savon barre (= texte du savon de toilette, fourni par le client) et Savon de ménage (« Pour une maison qui respire le propre ») → vao_gamme_texte_v10() + migration vao_maybe_upgrade_v10 (option vao_content_v10, ne remplace que le texte d'origine, efface vao_description_mg) ; MG ménage : ligne « héritage » retirée
+- Pt 6 : services renommés « Marketing et Publicités », « Vente directe et Épiceries », « Partenaire et Distributeurs » (accueil + libellés Personnaliser) ; MG proposé à valider
+- Pt 7 : formulaire information simplifié (Nom, Téléphone ou WhatsApp*, E-mail*, Vous êtes, Produit(s) recherché(s), Message avec texte d'aide) ; obligatoires serveur = Téléphone ou WhatsApp + E-mail ; MG proposé à valider
+- Pt 9 / 10 : Qui sommes-nous, plus de flèche ni de liste sous « + 100 distributeurs » et « + 60 références » (chiffres conservés) ; VAO_VERSION 2.7.0
+- En attente (M. Dina) : logo SIM (pt 1), maquette + packshots (pt 2), photos collaborateurs (pt 8) ; pt 5 (pages légales) = question client sans réponse
+- Non testé : site local arrêté (syntaxe PHP vérifiée)
+- Validé en préprod par l'utilisateur (pts 3, 4, 6, 7, 9, 10)
+
+## 2026-12-15 (suite) — Nouvelle page « Nos gammes » (maquette Web 05 Product only), logo SIM, photos collaborateurs
+- Maquette : D:\PRIMANET\Preprod\VAO\Retour web\Web 05 Product only 2-2.pdf (p.1 aperçu par bloc, p.2 = « Voir tout ») ; packshots Retour web\Render Produits
+- Catalogue v11 : vao_catalogue_v11_liste() (77 produits, ordre maquette) + vao_install_catalogue_v11 / vao_maybe_upgrade_v11 (option vao_content_v11) : produits importés par le thème → corbeille, produits créés dans l'admin gardés ; images assets/img/catalogue/<slug>.jpg/.webp (rognées, 900 px)
+- template-gammes.php refait : blocs (ménage par couleur Marron/Jaune/Blanc/Or, autres gammes 1 bloc), vedette = 1er produit avec image, 5 cartes + carte violette « N références / Voir tout » → grille 4 col. ; nom sur 2 niveaux (marque / variante) ; carte sans image = emplacement « VAO » pointillé
+- Textes maquette : toilette, détergent (+ conditionnement), Magic (+ « L'essayer… ») ; format ligne par paragraphe + « • » (survit au kses) ; textes ménage / barre = ceux du retour 11/12 (décision utilisateur)
+- Logo SIM (Render LOGO PNG\SIM.png) : badge rond blanc à droite du pied de page (logos/logo-sim.*)
+- Photos collaborateurs retouchées (Retour web\Témoignage interne) recadrées carré 696 px dans img/collaborateurs (mêmes noms)
+- Images manquantes à demander : Or O30 / O20 / V3, Blanc UP20+, Lemon barre 800 g (fichier fourni = carton Or) ; VAO_VERSION 2.8.0
+- Vérifié : aperçu statique Chrome 1440 / 500 px (vrai CSS + packshots) ; WordPress non testé (site local arrêté)
+- Pt 5 : case « J'accepte la politique de confidentialité » retirée du pied de page (newsletter : Nom + E-mail obligatoires) ; VAO_VERSION 2.8.1
+- Logo d'en-tête réduit : 961–1180 px (iPad paysage) 70 px, ≤ 960 px 54 px, ≤ 480 px 46 px ; VAO_VERSION 2.8.2- Nos gammes : images des cartes calées dans la vignette 4/3 (sachets détergents alignés comme les cartons), nom/poids alignés en bas ; badge SIM du pied de page 62 px (≈ bouton retour en haut) ; VAO_VERSION 2.8.3
+- Packshots à décor (10 détergents poudre, 3 Lux, Line barre 125) recadrés sur le produit ; nouvelles photos client Or O20 / O30, Blanc UP20+, Lemon barre 800 ajoutées (Or V3 toujours manquant : fichier reçu = Marron V3) ; logo SIM rogné et centré dans le badge ; VAO_VERSION 2.8.4
+- template-gammes.php : ?v=<date du fichier> sur les images produits du thème (photos remplacées sous le même nom resservies depuis le cache sinon)
+- Retour utilisateur « ajuste mais pas croper » : packshots à décor refaits sans coupe, sachet centré dans un cadre 4/3 à hauteur commune (poudres 67 %) / largeur commune (Lux, Line barre), décors entiers
+- Carte « Voir tout » : effet verre dépoli (taches orange / bleu / violet floues sous plaque lavande translucide) d'après capture client ; sachets poudre recalés sur contours mesurés au 5 %, même surface ; VAO_VERSION 2.8.5. Image « V3 » renvoyée = Marron V3 (déjà en ligne), Or V3 toujours manquant
+
+## 2026-12-16 — Relecture des modifications du 15/12
+- Revue du diff complet (lint PHP/JS, accolades CSS, champs obligatoires des formulaires, ancres de recherche, traductions MG) : pas de régression bloquante trouvée ; commentaire d'install.php mis à jour (seule image manquante : Or V3)
+- Logo d'en-tête : réduction tablette / mobile annulée à la demande de l'utilisateur (retour aux valeurs d'avant : 62 px ≤ 960, 52 px ≤ 480) ; photo Marron V3 remplacée par le rendu client du 15/12 (label SIM sur le carton) ; Or V3 toujours manquant ; VAO_VERSION 2.8.6
+- Or V3 : image de DÉMO composée (carton Or V27 + savon V3 recoloré orange, inscriptions V3 / X 30 MX) dans catalogue/or-v3.* pour la préprod — à remplacer par le vrai rendu client avant la mise en production

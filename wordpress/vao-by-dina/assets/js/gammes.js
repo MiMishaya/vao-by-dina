@@ -1,80 +1,74 @@
-// VAO - page "Nos marques" : le bouton "+" déplie les produits suivants de la gamme, "Replier" (en bas) les referme.
-// Une seule zone dépliée à la fois : la page restait très longue quand on en ouvrait plusieurs (retour client).
+// VAO - page "Nos marques" : la carte "Voir tout" d'un bloc affiche tous ses produits à la place de l'aperçu,
+// "Replier" revient à l'aperçu. Un seul bloc déplié à la fois : la page restait très longue sinon (retour client).
 (function () {
-  var plusButtons = Array.prototype.slice.call(document.querySelectorAll('.row-plus[aria-controls]'));
+  var moreButtons = Array.prototype.slice.call(document.querySelectorAll('.gmore[aria-controls]'));
 
   function zoneOf(btn) { return document.getElementById(btn.getAttribute('aria-controls')); }
 
   function setOpen(btn, open) {
-    var extra = zoneOf(btn);
-    if (!extra) return;
-    extra.classList.toggle('open', open);
+    var zone = zoneOf(btn);
+    if (!zone) return;
+    zone.hidden = !open;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var block = btn.closest('.gblock');
+    if (block) block.classList.toggle('is-open', open);
   }
 
-  // Referme les autres zones d'un coup (sans animation) en gardant le bouton cliqué au même endroit de l'écran :
-  // sinon, une zone refermée plus haut ferait sauter la page.
-  function closeOthers(current) {
-    var before = current.getBoundingClientRect().top;
-    var closed = false;
-    plusButtons.forEach(function (btn) {
-      if (btn === current || btn.getAttribute('aria-expanded') !== 'true') return;
-      var extra = zoneOf(btn);
-      if (!extra) return;
-      extra.style.transition = 'none';
-      setOpen(btn, false);
-      void extra.offsetHeight;
-      extra.style.transition = '';
-      closed = true;
-    });
-    if (!closed) return;
-    var shift = current.getBoundingClientRect().top - before;
-    if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+  // 120 px : place pour l'en-tête fixe au-dessus du bloc.
+  function scrollToBlock(block) {
+    window.scrollTo({ top: block.getBoundingClientRect().top + window.pageYOffset - 120, behavior: 'smooth' });
   }
 
-  plusButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') !== 'true';
-      if (open) closeOthers(btn);
-      setOpen(btn, open);
+  function open(btn) {
+    var block = btn.closest('.gblock');
+    var before = block ? block.getBoundingClientRect().top : 0;
+    // Les autres blocs se replient : sans compensation, un bloc refermé plus haut ferait sauter la page.
+    moreButtons.forEach(function (other) {
+      if (other !== btn && other.getAttribute('aria-expanded') === 'true') setOpen(other, false);
     });
+    if (block) {
+      var shift = block.getBoundingClientRect().top - before;
+      if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+    }
+    setOpen(btn, true);
+    var title = zoneOf(btn) && zoneOf(btn).querySelector('.gblock-all-title');
+    if (title) {
+      title.setAttribute('tabindex', '-1');
+      title.focus({ preventScroll: true });
+    }
+  }
+
+  moreButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () { open(btn); });
   });
 
-  // "Replier" : referme et ramène sur la rangée du "+" (le contenu replié est en dessous, sa position ne bouge pas).
-  document.querySelectorAll('.row-less[data-target]').forEach(function (less) {
-    var btn = document.querySelector('.row-plus[aria-controls="' + less.getAttribute('data-target') + '"]');
+  document.querySelectorAll('.gless[data-target]').forEach(function (less) {
+    var btn = document.querySelector('.gmore[aria-controls="' + less.getAttribute('data-target') + '"]');
     if (!btn) return;
     less.addEventListener('click', function () {
       setOpen(btn, false);
-      var row = btn.closest('.prod-row') || btn;
-      // 120 px : place pour l'en-tête fixe et le titre de couleur au-dessus de la rangée.
-      window.scrollTo({ top: row.getBoundingClientRect().top + window.pageYOffset - 120, behavior: 'smooth' });
+      var block = btn.closest('.gblock');
+      if (block) scrollToBlock(block);
       btn.focus({ preventScroll: true });
     });
   });
-})();
 
-// Arrivée depuis la recherche (#produit-123) : le produit peut être dans une rangée repliée, où le navigateur
-// ne sait pas défiler ; on la déplie, puis on centre et met en évidence le produit une fois l'ouverture finie.
-(function () {
+  // Arrivée depuis la recherche (#produit-123) : le produit est dans la grille complète, masquée ;
+  // on déplie son bloc, puis on centre et met en évidence le produit.
   function reveal() {
     var id = window.location.hash.slice(1);
     if (id.indexOf('produit-') !== 0) return;
     var card = document.getElementById(id);
     if (!card) return;
-    var extra = card.closest('.extra-rows');
-    var delay = 0;
-    if (extra && !extra.classList.contains('open')) {
-      var btn = document.querySelector('.row-plus[aria-controls="' + extra.id + '"]');
-      if (btn) btn.click();
-      delay = 400; // durée du dépliage (gammes.css : 0,35 s)
+    var zone = card.closest('.gblock-all');
+    if (zone && zone.hidden) {
+      var btn = document.querySelector('.gmore[aria-controls="' + zone.id + '"]');
+      if (btn) open(btn);
     }
-    setTimeout(function () {
-      card.scrollIntoView({ block: 'center' });
-      card.classList.remove('is-found');
-      void card.offsetWidth;
-      card.classList.add('is-found');
-    }, delay);
+    card.scrollIntoView({ block: 'center' });
+    card.classList.remove('is-found');
+    void card.offsetWidth;
+    card.classList.add('is-found');
   }
   window.addEventListener('hashchange', reveal);
   // Après le chargement des images : avant, leur hauteur inconnue fausse la position.

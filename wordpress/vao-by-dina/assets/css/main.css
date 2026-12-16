@@ -497,11 +497,24 @@ button { font: inherit; }
   margin: 0 auto;
   padding: 22px 1.5rem 28px;
   display: grid;
-  grid-template-columns: minmax(260px, 360px) 1fr;
+  grid-template-columns: minmax(260px, 360px) 1fr auto;
   gap: 2rem 4rem;
   align-items: start;
 }
 .footer-logo { width: 100%; max-width: 250px; height: auto; }
+/* Label SIM sur badge blanc rond (capture client) : lisible sur le violet du pied de page. */
+/* Retour client : à peine plus grand que le bouton « retour en haut » (50 px). */
+.footer-sim {
+  width: 62px; height: 62px;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  padding: 11px; /* logo rogné : carré inscrit dans le rond, centré */
+  box-sizing: border-box;
+}
+.footer-sim img { display: block; width: 100%; height: auto; }
 .footer-news-title { font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
 .footer-news-title::after { content: ""; display: block; width: 48px; height: 4px; margin-top: 0.45rem; border-radius: 2px; background: var(--vao-orange); }
 .footer-news-text { margin: 0.6rem 0 1rem; font-size: 14px; color: rgba(255,255,255,0.88); }
@@ -522,9 +535,6 @@ button { font: inherit; }
 }
 .footer-newsletter input:focus { outline: 0; border-color: #fff; background: rgba(255,255,255,0.2); }
 .footer-newsletter input::placeholder { color: rgba(255,255,255,0.75); }
-.footer-consent { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.3; }
-.footer-consent input { width: 16px; height: 16px; flex: none; margin: 0; accent-color: var(--vao-orange); }
-.footer-consent span { color: rgba(255,255,255,0.8); }
 .footer-submit {
   height: 44px;
   padding: 0 1.4rem;
@@ -575,8 +585,8 @@ button { font: inherit; }
 @media (max-width: 860px) {
   .footer-top { grid-template-columns: 1fr; text-align: center; }
   .footer-logo { margin: 0 auto; max-width: 240px; }
+  .footer-sim { margin: 0 auto; width: 58px; height: 58px; }
   .footer-news-title::after { margin-left: auto; margin-right: auto; }
-  .footer-consent { justify-content: center; text-align: left; }
   .footer-contact { justify-content: center; }
   .footer-contact-address { justify-content: center; }
   .footer-social { justify-content: center; }

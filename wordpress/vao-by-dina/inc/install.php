@@ -23,6 +23,9 @@ function vao_install() {
 	if ( ! get_option( 'vao_content_v7' ) ) {
 		vao_install_produits_v7();
 	}
+	if ( ! get_option( 'vao_content_v11' ) ) {
+		vao_install_catalogue_v11();
+	}
 }
 // Uniquement à l'activation réelle : l'aperçu en direct (Personnaliser) ne doit rien modifier sur le site.
 add_action( 'after_switch_theme', 'vao_install' );
@@ -283,11 +286,11 @@ function vao_install_content() {
  */
 function vao_install_gammes_v2() {
 	$gammes = array(
-		'menage'          => array( 'Savon de ménage', '<p><strong>Le bon vieux réflexe de nos mamans, l’efficacité en plus !</strong></p><p>Que ce soit pour la grande lessive du week-end ou le petit coup de propre du soir, nos savons Blanc, Jaune, Marron et Or sont là pour vous simplifier la vie. Ils moussent bien, attrapent la saleté sans effort et s’adaptent à toutes les tâches du foyer.</p>' ),
-		'savonbar'        => array( 'Savon barre', '<p><strong>Trois références, à chacun son usage.</strong></p><p>Parce que chaque famille a ses habitudes, nous avons imaginé trois alliés pour votre quotidien :</p><ul><li>Vao Citron : grand format, parfum citron intense.</li><li>Vao Lemon : l’essentiel du quotidien, efficace et frais, au parfum citronné.</li><li>Vao Line Barre : format rectangulaire pratique, senteur douce pour toute la famille.</li></ul>' ),
-		'toilette'        => array( 'Savon de toilette', '<p><strong>Un doux moment de fraîcheur pour toute la famille.</strong></p><p>Parce que la peau de toute la famille mérite ce qu’il y a de plus doux, nos savons accompagnent vos petits et grands gestes du quotidien. De la toilette toute délicate de bébé au débarbouillage express des grands après une longue journée, profitez d’une mousse onctueuse et d’un parfum frais qui fait du bien.</p>' ),
-		'detergent'       => array( 'Détergent en poudre', '<p><strong>Faites briller vos vêtements et sentez la différence.</strong></p><p>Avec notre sélection de poudres lavantes, vous redonnez un coup d’éclat à vos habits préférés dès le premier lavage :</p><ul><li>Vao Line et ses 4 parfums gourmands</li><li>Vao Lemon (30g) pour une fraîcheur citronnée express</li><li>MAX (25g) et ses 5 senteurs pour varier les plaisirs à mini prix</li></ul>' ),
-		'detergent-barre' => array( 'Détergent en barre', '<p><strong>Le coup de pouce magique pour vos lessives à la main.</strong></p><p>Vous avez une tache tenace qui refuse de partir ? Ne cherchez plus ! En format 140g ou 220g, le Vao Magic frotte fort sans abîmer vos tissus ni assécher vos mains. Il dure longtemps au lavoir et vous fait gagner un temps précieux.</p>' ),
+		'menage'          => array( 'Savon de ménage', vao_gamme_texte_v10( 'menage' ) ),
+		'savonbar'        => array( 'Savon barre', vao_gamme_texte_v10( 'savonbar' ) ),
+		'toilette'        => array( 'Savon de toilette', vao_gamme_texte_v10( 'toilette' ) ),
+		'detergent'       => array( 'Détergent en poudre', vao_gamme_texte_v10( 'detergent' ) ),
+		'detergent-barre' => array( 'Détergent en barre', vao_gamme_texte_v10( 'detergent-barre' ) ),
 	);
 
 	$order = 0;
@@ -782,3 +785,216 @@ function vao_maybe_upgrade_v9() {
 	update_option( 'vao_content_v9', VAO_VERSION );
 }
 add_action( 'admin_init', 'vao_maybe_upgrade_v9', 15 );
+
+/**
+ * Textes des gammes Savon de ménage et Savon barre fournis par le client (retours du 11/12/2026).
+ */
+function vao_gamme_texte_v10( $slug ) {
+	$textes = array(
+		'menage'   => '<p><strong>Pour une maison qui respire le propre</strong></p><p>Que ce soit pour la grande lessive du week-end ou le petit coup de propre du soir, nos savons Blanc, Jaune, Marron et Or sont là pour vous simplifier la vie. Ils moussent bien, attrapent la saleté sans effort et s’adaptent à toutes les tâches du foyer.</p>',
+		'savonbar' => '<p><strong>Un doux moment de fraîcheur pour toute la famille.</strong></p><p>Parce que la peau de toute la famille mérite ce qu’il y a de plus doux, nos savons accompagnent vos petits et grands gestes du quotidien. De la toilette toute délicate de bébé au débarbouillage express des grands après une longue journée, profitez d’une mousse onctueuse et d’un parfum frais qui fait du bien.</p>',
+		// Textes de la maquette « Web 05 Product only » (décembre 2026). Une ligne par paragraphe, « • » = puce :
+		// la mise en forme survit au filtrage des balises par WordPress (voir $vao_gamme_text dans template-gammes.php).
+		'toilette'        => "<strong>Prenez soin de votre peau au quotidien.</strong>\nDécouvrez notre gamme de savons de toilette alliant douceur, fraîcheur et hygiène. Des savons traditionnels aux savons parfumés et antiseptiques, profitez d’une peau propre, douce et agréablement parfumée.",
+		'detergent'       => "<strong>Faites briller vos vêtements et sentez la différence !</strong>\nFini la corvée de linge compliquée ! Avec notre sélection de poudres lavantes, vous redonnez un coup d’éclat à vos habits dès le premier lavage :\n• Vao Line et ses 4 parfums gourmands\n• Vao Lemon (30g) pour une fraîcheur citronnée express\n• MAX (25g) et ses 5 senteurs pour varier les plaisirs à mini prix\nUn linge éclatant, frais et qui sent bon la maison.\n<strong>*Conditionnement :</strong> 48 pièces assorties par carton ou 150 pièces de chaque parfum par carton.",
+		'detergent-barre' => "<strong>Le coup de pouce magique pour vos lessives à la main.</strong>\nVous avez une tache tenace qui refuse de partir ? Ne cherchez plus ! En format 140g ou 220g, le Vao Magic frotte fort sans abîmer vos tissus ni assécher vos mains. Il dure longtemps au lavoir et vous fait gagner un temps précieux.\nL’essayer, c’est clairement l’adopter !",
+	);
+	return $textes[ $slug ];
+}
+
+/**
+ * Applique ces textes sur un site déjà installé. Seul le texte d'origine est remplacé (repéré par son titre) :
+ * un texte réécrit dans l'admin est conservé. Après v9, qui corrige encore l'ancien texte du savon de ménage. Une seule fois.
+ */
+function vao_maybe_upgrade_v10() {
+	if ( get_option( 'vao_content_v10' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$anciens = array(
+		'menage'   => 'Le bon vieux réflexe de nos mamans',
+		'savonbar' => 'Trois références, à chacun son usage.',
+	);
+	foreach ( $anciens as $slug => $titre ) {
+		$term = get_term_by( 'slug', $slug, 'vao_gamme' );
+		if ( $term && false !== strpos( $term->description, $titre ) ) {
+			wp_update_term( $term->term_id, 'vao_gamme', array( 'description' => vao_gamme_texte_v10( $slug ) ) );
+			// Un malagasy saisi dans la fiche traduisait l'ancien texte : sans ce retrait, il resterait affiché sous le nouveau.
+			delete_term_meta( $term->term_id, 'vao_description_mg' );
+		}
+	}
+	update_option( 'vao_content_v10', VAO_VERSION );
+}
+add_action( 'admin_init', 'vao_maybe_upgrade_v10', 16 );
+
+/**
+ * Catalogue de la maquette « Web 05 Product only » (décembre 2026), dans l'ordre de la maquette.
+ * Par gamme : array( image dans assets/img/catalogue/ (sans extension), nom, poids, conditionnement, texte alternatif ).
+ * Savon de ménage : la couleur du texte alternatif range le produit dans son bloc (template-gammes.php).
+ * Image absente (Or V3, au 16/12/2026) : ajoutée quand le client la fournira ; en attendant,
+ * la carte affiche un emplacement neutre.
+ */
+function vao_catalogue_v11_liste() {
+	$menage = function ( $color, $items ) {
+		$out = array();
+		foreach ( $items as $item ) {
+			list( $code, $poids, $mx ) = $item;
+			$slug  = strtolower( $color ) . '-' . str_replace( array( '+', ' ' ), array( '-plus', '-' ), strtolower( $code ) );
+			$out[] = array( $slug, $code, $poids . 'g / unité', $mx . ' morceaux', 'Savon de ménage ' . $color . ' ' . $code );
+		}
+		return $out;
+	};
+	return array(
+		'menage'          => array_merge(
+			$menage(
+				'Marron',
+				array(
+					array( 'U30', 180, 36 ), array( 'V27', 175, 36 ), array( 'U27', 150, 36 ), array( 'Z27', 125, 36 ),
+					array( 'V20', 135, 36 ), array( 'U20', 115, 36 ), array( 'Z30', 95, 24 ), array( 'UP3', 60, 30 ),
+					array( 'UR20', 80, 36 ), array( 'UM20', 65, 24 ), array( 'UP Barre', 160, 20 ), array( 'V26', 150, 18 ),
+					array( 'U6', 30, 36 ), array( 'V30', 130, 24 ), array( 'V3', 45, 30 ), array( 'B30', 120, 36 ),
+				)
+			),
+			$menage(
+				'Jaune',
+				array(
+					array( 'U30', 180, 36 ), array( 'V27', 175, 36 ), array( 'Z27', 125, 36 ), array( 'Z20', 100, 36 ),
+					array( 'UR20', 80, 36 ), array( 'UP3', 60, 30 ), array( 'V3', 45, 30 ), array( 'O20', 90, 24 ),
+				)
+			),
+			$menage(
+				'Blanc',
+				array(
+					array( 'U30+', 180, 36 ), array( 'U20+', 115, 36 ), array( 'UP3+', 60, 30 ), array( 'UP20+', 80, 36 ),
+					array( 'U80+', 240, 12 ), array( 'Z30+', 95, 24 ), array( 'V30+', 130, 24 ), array( 'Z29+', 75, 24 ),
+					array( 'V6+', 45, 36 ), array( 'V3+', 45, 30 ), array( 'O20+', 90, 24 ), array( 'V6 SD', 30, 36 ),
+					array( 'V20 SD', 65, 36 ),
+				)
+			),
+			$menage(
+				'Or',
+				array( array( 'O30', 100, 24 ), array( 'O20', 90, 24 ), array( 'V3', 45, 30 ), array( 'V27', 175, 24 ), array( 'O27', 110, 36 ) )
+			)
+		),
+		'savonbar'        => array(
+			array( 'citron-250', 'VAO Citron', '250g / unité', '16 morceaux', 'VAO Citron 250g' ),
+			array( 'citron-500', 'VAO Citron', '500g / unité', '8 morceaux', 'VAO Citron 500g' ),
+			array( 'citron-1000', 'VAO Citron', '1000g / unité', '9 morceaux', 'VAO Citron 1kg' ),
+			array( 'lemon-barre-800', 'VAO Lemon', '800g / unité', '6 morceaux', 'VAO Lemon Barre 800g' ),
+			array( 'lemon-barre-1000', 'VAO Lemon', '1000g / unité', '8 morceaux', 'VAO Lemon Barre 1kg' ),
+			array( 'line-barre-125', 'VAO Line', '125g / unité', '16 morceaux', 'VAO Line Barre 125g' ),
+			array( 'line-barre-500', 'VAO Line', '500g / unité', '8 morceaux', 'VAO Line Barre 500g' ),
+			array( 'line-barre-800', 'VAO Line', '800g / unité', '6 morceaux', 'VAO Line Barre 800g' ),
+		),
+		'toilette'        => array(
+			array( 'hotel', 'VAO Hôtel', '20g / unité', '24 morceaux', 'Savon de toilette VAO Hôtel' ),
+			array( 'marseille', 'Savon de Marseille', '180g / unité', '12 morceaux', 'Savon de Marseille' ),
+			array( 'u1', 'U1', '80g / unité', '36 morceaux', 'Savon de toilette U1' ),
+			array( 'v1', 'V1', '60g / unité', '24 morceaux', 'Savon de toilette V1' ),
+			array( 'bebe', 'VAO Bébé', '70g / unité', '24 morceaux', 'Savon de toilette VAO Bébé' ),
+			array( 'lux-vert', 'VAO Lux Vert', '70g / unité', '24 morceaux', 'Savon de toilette VAO Lux vert' ),
+			array( 'lux-blanc', 'VAO Lux Blanc', '70g / unité', '24 morceaux', 'Savon de toilette VAO Lux blanc' ),
+			array( 'lux-rose', 'VAO Lux Rose', '70g / unité', '24 morceaux', 'Savon de toilette VAO Lux rose' ),
+			array( 'antiseptique-charbon', 'VAO Antiseptique Charbon actif', '70g / unité', '24 morceaux', 'Savon VAO Antiseptique Charbon actif' ),
+			array( 'antiseptique-blanc', 'VAO Antiseptique Blanc', '70g / unité', '24 morceaux', 'Savon VAO Antiseptique Blanc' ),
+			array( 'antiseptique-ravintsara', 'VAO Antiseptique Ravintsara', '70g / unité', '24 morceaux', 'Savon VAO Antiseptique Ravintsara' ),
+		),
+		'detergent'       => array(
+			array( 'line-original', 'VAO Line Original', '30g / unité', '150 morceaux', 'Détergent en poudre VAO Line Original' ),
+			array( 'line-exotique', 'VAO Line Exotique', '30g / unité', '150 morceaux', 'Détergent en poudre VAO Line Exotique' ),
+			array( 'line-lavande', 'VAO Line Lavande', '30g / unité', '150 morceaux', 'Détergent en poudre VAO Line Lavande' ),
+			array( 'line-floral', 'VAO Line Floral', '30g / unité', '150 morceaux', 'Détergent en poudre VAO Line Floral' ),
+			array( 'lemon-poudre', 'VAO Lemon', '30g / unité', '48 morceaux & 150 morceaux', 'Détergent en poudre VAO Lemon' ),
+			array( 'max-multifloral', 'MAX Multifloral', '25g / unité', '150 morceaux', 'Détergent en poudre MAX Multifloral' ),
+			array( 'max-tropical', 'MAX Tropical', '25g / unité', '150 morceaux', 'Détergent en poudre MAX Tropical' ),
+			array( 'max-fresh', 'MAX Fresh', '25g / unité', '150 morceaux', 'Détergent en poudre MAX Fresh' ),
+			array( 'max-citron', 'MAX Citron', '25g / unité', '150 morceaux', 'Détergent en poudre MAX Citron' ),
+			array( 'max-fruits-rouges', 'MAX Fruits rouges', '25g / unité', '150 morceaux', 'Détergent en poudre MAX Fruits rouges' ),
+		),
+		'detergent-barre' => array(
+			array( 'magic-140-bleu', 'VAO Magic Vaisselle', '140g / unité', '24 morceaux', 'VAO Magic Vaisselle 140g bleu' ),
+			array( 'magic-140-vert', 'VAO Magic Vaisselle', '140g / unité', '24 morceaux', 'VAO Magic Vaisselle 140g vert' ),
+			array( 'magic-220-vert', 'VAO Magic Lessive', '220g / unité', '16 morceaux', 'VAO Magic Lessive 220g vert' ),
+			array( 'magic-220-blanc', 'VAO Magic Lessive', '220g / unité', '16 morceaux', 'VAO Magic Lessive 220g blanc' ),
+			array( 'magic-220-violet', 'VAO Magic Lessive', '220g / unité', '16 morceaux', 'VAO Magic Lessive 220g violet' ),
+			array( 'magic-220-bleu', 'VAO Magic Lessive', '220g / unité', '16 morceaux', 'VAO Magic Lessive 220g bleu' ),
+		),
+	);
+}
+
+/**
+ * Remplace le catalogue par celui de la maquette (validé par l'utilisateur le 15/12/2026). Les produits importés par
+ * le thème (image d'origine hors catalogue/) vont à la corbeille, donc restaurables ; un produit créé dans l'admin
+ * (sans image d'origine) est gardé. Un produit du catalogue déjà présent, même à la corbeille, n'est pas recréé.
+ */
+function vao_install_catalogue_v11() {
+	$all  = get_posts(
+		array(
+			'post_type'   => 'vao_produit',
+			'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
+			'numberposts' => -1,
+			'lang'        => '',
+		)
+	);
+	$have = array();
+	foreach ( $all as $post ) {
+		$img = (string) get_post_meta( $post->ID, '_vao_theme_img', true );
+		if ( 0 === strpos( $img, 'catalogue/' ) ) {
+			$have[ $img ] = true;
+		} elseif ( '' !== $img && 'trash' !== $post->post_status ) {
+			wp_trash_post( $post->ID );
+		}
+	}
+	$order = 0;
+	foreach ( vao_catalogue_v11_liste() as $slug => $products ) {
+		$term = get_term_by( 'slug', $slug, 'vao_gamme' );
+		foreach ( $products as $p ) {
+			++$order;
+			$image = 'catalogue/' . $p[0] . '.png';
+			if ( ! $term || isset( $have[ $image ] ) ) {
+				continue;
+			}
+			$id = vao_insert_item(
+				'vao_produit',
+				$p[1],
+				$order,
+				$image,
+				array(
+					'_vao_poids'           => $p[2],
+					'_vao_conditionnement' => $p[3],
+					'_vao_alt'             => $p[4],
+					'_vao_recommande'      => '',
+					'_vao_couleur'         => 'blue',
+				)
+			);
+			if ( $id && ! is_wp_error( $id ) ) {
+				wp_set_object_terms( $id, (int) $term->term_id, 'vao_gamme' );
+			}
+		}
+	}
+	update_option( 'vao_content_v11', VAO_VERSION );
+}
+
+/**
+ * Site déjà installé : nouveau catalogue et textes de la maquette (savon de toilette, détergents). Seuls les textes
+ * d'origine sont remplacés (repérés par une phrase) ; un malagasy saisi dans la fiche de la gamme traduisait
+ * l'ancien texte et est retiré. Après v10. Une seule fois.
+ */
+function vao_maybe_upgrade_v11() {
+	if ( get_option( 'vao_content_v11' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$anciens = array(
+		'toilette'        => 'Un doux moment de fraîcheur',
+		'detergent'       => 'vos habits préférés dès le premier lavage',
+		'detergent-barre' => 'vous fait gagner un temps précieux.',
+	);
+	foreach ( $anciens as $slug => $marque ) {
+		$term = get_term_by( 'slug', $slug, 'vao_gamme' );
+		if ( $term && false !== strpos( $term->description, $marque ) && false === strpos( $term->description, 'clairement l’adopter' ) ) {
+			wp_update_term( $term->term_id, 'vao_gamme', array( 'description' => vao_gamme_texte_v10( $slug ) ) );
+			delete_term_meta( $term->term_id, 'vao_description_mg' );
+		}
+	}
+	vao_install_catalogue_v11();
+}
+add_action( 'admin_init', 'vao_maybe_upgrade_v11', 17 );
